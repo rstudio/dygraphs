@@ -155,7 +155,13 @@
 #'   options.
 #' @param disableZoom Set this option to disable click and drag zooming.
 #' @param animateBackgroundFade Activate an animation effect for a gradual fade.
-#'
+#' @param resizable Whether to add a ResizeObserver to the container div
+#'   ("passive") and additionally make it resizable ("horizontal", "vertical",
+#'   "both"). In any case, if the container div has CSS "overflow:visible;" it
+#'   will be changed to "overflow:hidden;" to make CSS resizing possible. Note
+#'   that this is distinct from resizing the graph when the window size changes,
+#'   which is always active; this feature adds user-resizable “handles” to the
+#'   container div.
 #' @return dygraph with additional options
 #'
 #' @note See the \href{https://rstudio.github.io/dygraphs/}{online
@@ -222,7 +228,8 @@ dyOptions <- function(
   useDataTimezone = FALSE,
   retainDateWindow = FALSE,
   disableZoom = FALSE,
-  animateBackgroundFade = TRUE
+  animateBackgroundFade = TRUE,
+  resizable = "no"
 ) {
   # validate that labelsUTC and useDataTimezone aren't specified together
   if (!missing(labelsUTC) && !missing(useDataTimezone)) {
@@ -282,6 +289,7 @@ dyOptions <- function(
   }
   options$disableZoom <- disableZoom
   options$animateBackgroundFade <- animateBackgroundFade
+  options$resizable <- resizable
 
   # merge options into attrs
   dygraph$x$attrs <- mergeLists(dygraph$x$attrs, options)

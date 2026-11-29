@@ -54,7 +54,8 @@ dyOptions(
   useDataTimezone = FALSE,
   retainDateWindow = FALSE,
   disableZoom = FALSE,
-  animateBackgroundFade = TRUE
+  animateBackgroundFade = TRUE,
+  resizable = "no"
 )
 }
 \arguments{
@@ -259,6 +260,14 @@ options.}
 \item{disableZoom}{Set this option to disable click and drag zooming.}
 
 \item{animateBackgroundFade}{Activate an animation effect for a gradual fade.}
+
+\item{resizable}{Whether to add a ResizeObserver to the container div
+("passive") and additionally make it resizable ("horizontal", "vertical",
+"both"). In any case, if the container div has CSS "overflow:visible;" it
+will be changed to "overflow:hidden;" to make CSS resizing possible. Note
+that this is distinct from resizing the graph when the window size changes,
+which is always active; this feature adds user-resizable “handles” to the
+container div.}
 }
 \value{
 dygraph with additional options
