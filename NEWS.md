@@ -73,6 +73,13 @@
 
 * `dyCrosshair()` gains `strokeStyle` to set the colour of the crosshair.
 
+* `dyAnnotation()` gains `tickColor` and `tickWidth` to style the tick mark
+  connecting an annotation to its point.
+
+* `dyOptions()` and `dyAxis()` gain `gridLinePattern` to draw dashed or dotted
+  grid lines, using the same patterns as `strokePattern` (e.g. `"dashed"`) or a
+  custom pattern.
+
 ## Minor improvements and bug fixes
 
 * The bundled crosshair, rebase and unzoom plugins have been updated to their

@@ -38,6 +38,21 @@ dygraph(presidents, main = "Quarterly Presidential Approval Ratings") |>
 
 This example also demonstrates another concept: writing a helper function to define common graph element options in a single place. The `presAnnotation()` function takes a `dygraph()` and then modifies it to include an annotation with the requisite layout behavior.
 
+The tick mark connecting an annotation to its point can also be styled. `tickHeight` sets its length, while `tickColor` and `tickWidth` set its colour and thickness (by default it matches the colour of the series):
+
+```{r}
+dygraph(presidents, main = "Quarterly Presidential Approval Ratings") |>
+  dyAxis("y", valueRange = c(0, 100)) |>
+  dyAnnotation(
+    "1950-7-1", text = "A", tooltip = "Korea",
+    tickHeight = 30, tickColor = "red", tickWidth = 2
+  ) |>
+  dyAnnotation(
+    "1965-1-1", text = "B", tooltip = "Vietnam",
+    tickHeight = 30, tickColor = "red", tickWidth = 2
+  )
+```
+
 ## Shading
 
 You can add a shading effect to the graph background for one or more time ranges. This is useful for highlighting periods of time with special properties (e.g. holding periods for securities).

@@ -14,6 +14,10 @@
 #' @param cssClass CSS class to use for styling the annotation.
 #' @param tickHeight Height of the tick mark (in pixels) connecting the point to
 #'   its flag or icon.
+#' @param tickColor Color of the tick mark connecting the point to its flag or
+#'   icon. Defaults to the color of the series.
+#' @param tickWidth Width (in pixels) of the tick mark connecting the point to
+#'   its flag or icon.
 #' @param attachAtBottom If true, attach annotations to the x-axis, rather than
 #'   to actual points.
 #' @param clickHandler JavaScript function to call when an annotation is
@@ -58,6 +62,8 @@ dyAnnotation <- function(dygraph,
                          height = NULL,
                          cssClass = NULL,
                          tickHeight = NULL,
+                         tickColor = NULL,
+                         tickWidth = NULL,
                          attachAtBottom = FALSE,
                          clickHandler = NULL,
                          mouseOverHandler = NULL,
@@ -92,6 +98,8 @@ dyAnnotation <- function(dygraph,
   annotation$height <- height
   annotation$cssClass <- cssClass
   annotation$tickHeight <- tickHeight
+  annotation$tickColor <- tickColor
+  annotation$tickWidth <- tickWidth
   annotation$attachAtBottom <- attachAtBottom
   annotation$clickHandler <- JS(clickHandler)
   annotation$mouseOverHandler <- JS(mouseOverHandler)

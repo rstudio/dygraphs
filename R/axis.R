@@ -68,6 +68,10 @@
 #' @param gridLineColor The color of the grid lines.
 #' @param gridLineWidth Thickness (in pixels) of the grid lines drawn under the
 #'   chart.
+#' @param gridLinePattern A predefined pattern type ("dotted", "dashed",
+#'   "dotdash" or "solid") or a custom pattern array for the grid lines, where
+#'   the even index is a draw and odd is a space in pixels. This may also be
+#'   set globally using \code{dyOptions}.
 #' @param independentTicks Only valid for y and y2, has no effect on x: This
 #'   option defines whether the y axes should align their ticks or if they
 #'   should be independent. Possible combinations: 1.) y=true, y2=false
@@ -112,6 +116,7 @@ dyAxis <- function(
   drawGrid = NULL,
   gridLineColor = NULL,
   gridLineWidth = NULL,
+  gridLinePattern = NULL,
   independentTicks = NULL,
   drawAxis = NULL
 ) {
@@ -168,6 +173,7 @@ dyAxis <- function(
   axis$options$drawGrid <- drawGrid
   axis$options$gridLineColor <- gridLineColor
   axis$options$gridLineWidth <- gridLineWidth
+  axis$options$gridLinePattern <- resolveStrokePattern(gridLinePattern)
   axis$options$independentTicks <- independentTicks
 
   # label and options

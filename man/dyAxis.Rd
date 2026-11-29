@@ -26,6 +26,7 @@ dyAxis(
   drawGrid = NULL,
   gridLineColor = NULL,
   gridLineWidth = NULL,
+  gridLinePattern = NULL,
   independentTicks = NULL,
   drawAxis = NULL
 )
@@ -112,6 +113,11 @@ additional details).}
 
 \item{gridLineWidth}{Thickness (in pixels) of the grid lines drawn under the
 chart.}
+
+\item{gridLinePattern}{A predefined pattern type ("dotted", "dashed",
+"dotdash" or "solid") or a custom pattern array for the grid lines, where
+the even index is a draw and odd is a space in pixels. This may also be
+set globally using \code{dyOptions}.}
 
 \item{independentTicks}{Only valid for y and y2, has no effect on x: This
 option defines whether the y axes should align their ticks or if they

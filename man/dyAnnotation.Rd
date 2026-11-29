@@ -13,6 +13,8 @@ dyAnnotation(
   height = NULL,
   cssClass = NULL,
   tickHeight = NULL,
+  tickColor = NULL,
+  tickWidth = NULL,
   attachAtBottom = FALSE,
   clickHandler = NULL,
   mouseOverHandler = NULL,
@@ -39,6 +41,12 @@ convertible to \code{POSIXct}.}
 \item{cssClass}{CSS class to use for styling the annotation.}
 
 \item{tickHeight}{Height of the tick mark (in pixels) connecting the point to
+its flag or icon.}
+
+\item{tickColor}{Color of the tick mark connecting the point to its flag or
+icon. Defaults to the color of the series.}
+
+\item{tickWidth}{Width (in pixels) of the tick mark connecting the point to
 its flag or icon.}
 
 \item{attachAtBottom}{If true, attach annotations to the x-axis, rather than

@@ -33,7 +33,8 @@ dygraph(AirPassengers, main = "Airline Passengers / Month") |>
   dyOptions(
     includeZero = TRUE,
     axisLineColor = "navy",
-    gridLineColor = "lightblue"
+    gridLineColor = "lightblue",
+    gridLinePattern = "dashed"
   )
 ```
 
@@ -44,6 +45,8 @@ Here we use a number of options to customize axis display:
 2) The `includeZero` option ensures that the y axis is scaled from zero rather than the low-end of it's range of values.
 
 3) The `axisLineColor` and `gridLineColor` options change the colors of axis and grid lines respectively.
+
+4) The `gridLinePattern` option draws dashed grid lines. It accepts `"dotted"`, `"dashed"`, `"dotdash"` or a custom pattern such as `c(1, 4)` (draw 1 pixel, skip 4), and can also be set for a single axis with `dyAxis()`.
 
 There are many more options available that affect axis display. See the documentation on `dyAxis` and `dyOptions` for more details.
 

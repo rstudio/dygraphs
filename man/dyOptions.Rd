@@ -39,6 +39,7 @@ dyOptions(
   drawGrid = TRUE,
   gridLineColor = NULL,
   gridLineWidth = 0.3,
+  gridLinePattern = NULL,
   titleHeight = NULL,
   rightGap = 5,
   digitsAfterDecimal = 2,
@@ -191,6 +192,12 @@ on a per-series basis.}
 
 \item{gridLineWidth}{Thickness (in pixels) of the grid lines drawn under the
 chart. This option can also be set on a per-series basis.}
+
+\item{gridLinePattern}{A predefined pattern type ("dotted", "dashed",
+"dotdash" or "solid") or a custom pattern array for the grid lines, where
+the even index is a draw and odd is a space in pixels. If \code{NULL}
+(the default) grid lines are solid. This can also be set on a per-axis
+basis.}
 
 \item{titleHeight}{Height of the chart title, in pixels. This also controls
 the default font size of the title. If you style the title on your own,
