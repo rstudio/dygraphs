@@ -50,6 +50,10 @@
 * The `ticker` argument of `dyAxis()` can now use dygraphs' built-in
   `"Dygraph.integerTicks"` ticker to only place ticks at whole numbers.
 
+* `dyOptions()` gains `pixelRatio` to override the resolution charts are drawn
+  at. Lowering it (e.g. to 1) can make large charts faster to draw on high-DPI
+  and mobile screens, at the expense of sharpness.
+
 # dygraphs 1.1.1.7
 
 * Added the ability for multiple series have different point shapes 

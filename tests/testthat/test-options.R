@@ -12,3 +12,11 @@ test_that("animateBackgroundFade and resizable", {
 
   expect_error(dyOptions(dygraph(ldeaths), resizable = "sideways"))
 })
+
+test_that("pixelRatio", {
+  d <- dygraph(ldeaths) %>% dyOptions()
+  expect_null(d$x$attrs$pixelRatio)
+
+  d <- dygraph(ldeaths) %>% dyOptions(pixelRatio = 1)
+  expect_identical(d$x$attrs$pixelRatio, 1)
+})

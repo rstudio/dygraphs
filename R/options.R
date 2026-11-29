@@ -166,6 +166,11 @@
 #'   that this is distinct from resizing the graph when the window size changes,
 #'   which is always active; this feature adds user-resizable “handles” to the
 #'   container div.
+#' @param pixelRatio Overrides the pixel ratio used to scale the chart's
+#'   canvases. By default (\code{NULL}) this matches the screen's device pixel
+#'   ratio, so charts are drawn at full resolution on high-DPI displays. Setting
+#'   a lower value such as 1 can make large charts faster to draw, especially on
+#'   mobile devices, at the expense of sharpness.
 #' @return dygraph with additional options
 #'
 #' @note See the \href{https://rstudio.github.io/dygraphs/}{online
@@ -233,7 +238,8 @@ dyOptions <- function(
   retainDateWindow = FALSE,
   disableZoom = FALSE,
   animateBackgroundFade = TRUE,
-  resizable = c("no", "passive", "horizontal", "vertical", "both")
+  resizable = c("no", "passive", "horizontal", "vertical", "both"),
+  pixelRatio = NULL
 ) {
   # validate that labelsUTC and useDataTimezone aren't specified together
   if (!missing(labelsUTC) && !missing(useDataTimezone)) {
@@ -300,6 +306,7 @@ dyOptions <- function(
   options$disableZoom <- disableZoom
   options$animateBackgroundFade <- animateBackgroundFade
   options$resizable <- match.arg(resizable)
+  options$pixelRatio <- pixelRatio
 
   # merge options into attrs
   dygraph$x$attrs <- mergeLists(dygraph$x$attrs, options)

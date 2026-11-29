@@ -55,7 +55,8 @@ dyOptions(
   retainDateWindow = FALSE,
   disableZoom = FALSE,
   animateBackgroundFade = TRUE,
-  resizable = c("no", "passive", "horizontal", "vertical", "both")
+  resizable = c("no", "passive", "horizontal", "vertical", "both"),
+  pixelRatio = NULL
 )
 }
 \arguments{
@@ -272,6 +273,12 @@ will be changed to "overflow:hidden;" to make CSS resizing possible. Note
 that this is distinct from resizing the graph when the window size changes,
 which is always active; this feature adds user-resizable “handles” to the
 container div.}
+
+\item{pixelRatio}{Overrides the pixel ratio used to scale the chart's
+canvases. By default (\code{NULL}) this matches the screen's device pixel
+ratio, so charts are drawn at full resolution on high-DPI displays. Setting
+a lower value such as 1 can make large charts faster to draw, especially on
+mobile devices, at the expense of sharpness.}
 }
 \value{
 dygraph with additional options
