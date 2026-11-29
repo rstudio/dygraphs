@@ -91,3 +91,25 @@ dygraph(weather) |>
   dySeries("rainfall", axis = "y2")
 ```
 
+
+## Log Scales
+
+To show every y-axis in log scale use `dyOptions(logscale = TRUE)`. To use a log scale for a single axis, pass `logscale` to `dyAxis()` instead. This makes it possible to combine a linear axis with a log-scale axis, which is handy when one series spans several orders of magnitude and the other doesn't.
+
+```{r}
+growth <- ts(
+  frequency = 12, start = c(1980, 1),
+  data = 10^seq(0, 4, length.out = 24)
+)
+level <- ts(
+  frequency = 12, start = c(1980, 1),
+  data = 50 + 10 * sin(seq(0, 4 * pi, length.out = 24))
+)
+
+dygraph(cbind(level, growth)) |>
+  dyAxis("y", label = "Level") |>
+  dyAxis("y2", label = "Growth (log scale)", logscale = TRUE, independentTicks = TRUE) |>
+  dySeries("growth", axis = "y2")
+```
+
+Note that `dyOptions(logscale = TRUE)` applies to every y-axis and can't be switched off for an individual axis with `dyAxis(logscale = FALSE)`, so leave the global option unset when mixing scales.

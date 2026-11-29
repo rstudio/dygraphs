@@ -13,6 +13,10 @@
   legend formatter (dygraphs' `legendFormatter` option), giving full control
   over the legend's content.
 
+* `dyAxis(logscale = )` now applies to the named axis only, so the y and y2
+  axes can use different scales (e.g. a linear y axis alongside a log-scale y2
+  axis). Previously, setting `logscale` on either y axis put both in log scale.
+
 # dygraphs 1.1.1.7
 
 * Added the ability for multiple series have different point shapes 

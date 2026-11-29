@@ -280,8 +280,11 @@ HTMLWidgets.widget({
           ['x', 'y', 'y2'].forEach(function(axis) {
             var opts = attrs.axes[axis];
             if (opts && opts.axisLabelColor != null) {
-              rules.push(scope + '.dygraph-axis-label.dygraph-axis-label-' + axis +
-                         ' { color: ' + opts.axisLabelColor + '; }');
+              // y2 labels carry both the -y and -y2 classes, so exclude them
+              // from the y rule
+              var selector = '.dygraph-axis-label.dygraph-axis-label-' + axis +
+                (axis === 'y' ? ':not(.dygraph-axis-label-y2)' : '');
+              rules.push(scope + selector + ' { color: ' + opts.axisLabelColor + '; }');
               delete opts.axisLabelColor;
             }
           });

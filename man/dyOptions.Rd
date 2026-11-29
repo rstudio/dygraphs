@@ -155,8 +155,10 @@ to avoid exaggerating the variance in the data.}
 axis at the X=0 position if those positions are inside the graph's visible
 area. Otherwise, draw the axes at the bottom or left graph edge as usual.}
 
-\item{logscale}{When set the graph shows the y-axis in log scale. Any values
-less than or equal to zero are not displayed.}
+\item{logscale}{When set the graph shows all y-axes in log scale. Any values
+less than or equal to zero are not displayed. To use log scale for a
+single axis (e.g. only the y2 axis, or the x-axis), use the
+\code{logscale} argument of \code{\link{dyAxis}} instead.}
 
 \item{axisTickSize}{The spacing between axis labels and tick marks.}
 

@@ -42,11 +42,14 @@ y-axis separately. If either limit is unspecified, it will be calculated
 automatically (e.g. \code{c(NULL, 30)} to automatically calculate just the
 lower bound).}
 
-\item{logscale}{When set for the y-axis or x-axis, the graph shows that axis
-in log scale. Any values less than or equal to zero are not displayed.
-Showing log scale with ranges that go below zero will result in an
-unviewable graph. Not compatible with showZero. connectSeparatedPoints is
-ignored. This is ignored for date-based x-axes.}
+\item{logscale}{When set, the graph shows this axis in log scale. This
+applies to the named axis only, so the y and y2 axes can use different
+scales. Any values less than or equal to zero are not displayed. Showing
+log scale with ranges that go below zero will result in an unviewable
+graph. Not compatible with showZero. connectSeparatedPoints is ignored.
+This is ignored for date-based x-axes. Note that
+\code{dyOptions(logscale = TRUE)} puts every y-axis in log scale, and
+this cannot be overridden for a single axis with \code{logscale = FALSE}.}
 
 \item{ticker}{This lets you specify an arbitrary JavaScript function to
 generate tick marks on an axis. The tick marks are an array of (value,
