@@ -188,7 +188,7 @@ dyMultiColumn <- function(dygraph) {
 #' @export
 dyBarSeries <- function(dygraph, name, ...) {
   file <- system.file("plotters/barseries.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dySeries", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -199,7 +199,7 @@ dyBarSeries <- function(dygraph, name, ...) {
 #' @export
 dyStemSeries <- function(dygraph, name, ...) {
   file <- system.file("plotters/stemplot.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dySeries", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -210,7 +210,7 @@ dyStemSeries <- function(dygraph, name, ...) {
 #' @export
 dyShadow <- function(dygraph, name, ...) {
   file <- system.file("plotters/fillplotter.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dySeries", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -221,7 +221,7 @@ dyShadow <- function(dygraph, name, ...) {
 #' @export
 dyFilledLine <- function(dygraph, name, ...) {
   file <- system.file("plotters/filledline.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dySeries", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -232,7 +232,7 @@ dyFilledLine <- function(dygraph, name, ...) {
 #' @export
 dyErrorFill <- function(dygraph, name, ...) {
   file <- system.file("plotters/errorplotter.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dySeries", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -243,7 +243,7 @@ dyErrorFill <- function(dygraph, name, ...) {
 #' @export
 dyMultiColumnGroup <- function(dygraph, name, ...) {
   file <- system.file("plotters/multicolumngroup.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dyGroup", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -254,7 +254,7 @@ dyMultiColumnGroup <- function(dygraph, name, ...) {
 #' @export
 dyCandlestickGroup <- function(dygraph, name, ...) {
   file <- system.file("plotters/candlestickgroup.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dots <- list(...)
   do.call("dyGroup", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
@@ -272,7 +272,7 @@ dyStackedBarGroup <- function(dygraph, name, ...) {
   }
 
   file <- system.file("plotters/stackedbargroup.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dygraph <- do.call("dyGroup", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
 
@@ -291,7 +291,7 @@ dyStackedLineGroup <- function(dygraph, name, ...) {
   }
 
   file <- system.file("plotters/stackedlinegroup.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dygraph <- do.call("dyGroup", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
 
@@ -311,7 +311,7 @@ dyStackedRibbonGroup <- function(dygraph, name, ...) {
   }
 
   file <- system.file("plotters/stackedribbongroup.js", package = "dygraphs")
-  plotter_ <- paste0(readLines(file, skipNul = T), collapse = "\n")
+  plotter_ <- paste0(readLines(file, skipNul = TRUE), collapse = "\n")
 
   dygraph <- do.call("dyGroup", c(list(dygraph = dygraph, name = name, plotter = plotter_), dots))
 
@@ -356,7 +356,7 @@ computeYaxisRange <- function(dygraph, name) {
   # get the group data fields
   data <- data[cols]
 
-  for (i in 1:length(data)) {
+  for (i in seq_along(data)) {
     # get the data points
     points <- data[i][[1]]
     # fill NAs... we're not saving this data back into the graph, so this is OK
@@ -372,7 +372,7 @@ computeYaxisRange <- function(dygraph, name) {
     extremes <- range(cumulativeYval)
   }
 
-  for (i in 1:length(data_)) {
+  for (i in seq_along(data_)) {
     if (length(data_) == 0) break
 
     # ranges are calcuated separately, so skip those from other axes

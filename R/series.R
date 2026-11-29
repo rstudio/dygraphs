@@ -288,7 +288,7 @@ dySeriesData <- function(dygraph, name, values) {
 # return a list of three element arrays
 toMultiSeries <- function(lower, value, upper) {
   series <- vector(mode = "list", length = length(value))
-  for (i in 1:length(series)) {
+  for (i in seq_along(series)) {
     series[[i]] <- c(lower[[i]], value[[i]], upper[[i]])
   }
 
