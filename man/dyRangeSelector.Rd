@@ -10,6 +10,14 @@ dyRangeSelector(
   height = 40,
   fillColor = " #A7B1C4",
   strokeColor = "#808FAB",
+  gradientColor = "white",
+  veilColor = NULL,
+  lineWidth = 1.5,
+  alpha = 0.6,
+  backgroundLineWidth = 1,
+  backgroundStrokeColor = "gray",
+  foregroundLineWidth = 1,
+  foregroundStrokeColor = "gray",
   keepMouseZoom = TRUE,
   retainDateWindow = FALSE
 )
@@ -31,6 +39,30 @@ to turn off fill.}
 the form "#AABBCC" or "rgb(255,100,200)" or "yellow". You can also specify
 "" to turn off stroke.}
 
+\item{gradientColor}{The top color for the range selector mini plot fill
+color gradient. This can be of the form "#AABBCC" or "rgb(255,100,200)" or
+"rgba(255,100,200,42)" or "yellow". You can also specify NULL or "" to
+disable the gradient and fill with one single color.}
+
+\item{veilColor}{The fillStyle for the veil of the range selector (e.g.
+"rgba(240, 240, 240, 0.6)"); if set, the `alpha` option is ignored.}
+
+\item{lineWidth}{The width of the range selector mini plot line.}
+
+\item{backgroundLineWidth}{The width of the lines below and on both sides of
+the range selector mini plot.}
+
+\item{backgroundStrokeColor}{The color of the lines below and on both sides
+of the range selector mini plot. This can be of the form "#AABBCC" or
+"rgb(255,100,200)" or "yellow".}
+
+\item{foregroundLineWidth}{The width the lines in the interactive layer of
+the range selector.}
+
+\item{foregroundStrokeColor}{The color of the lines in the interactive layer
+of the range selector. This can be of the form "#AABBCC" or
+"rgb(255,100,200)" or "yellow".}
+
 \item{keepMouseZoom}{Keep mouse zoom when adding a range selector}
 
 \item{retainDateWindow}{Whether to retain the user's current date window
@@ -49,11 +81,11 @@ See the
 \href{https://rstudio.github.io/dygraphs/gallery-range-selector.html}{online
 documentation} for additional details and examples.
 
-Shiny applications can respond to changes in the \code{dateWindow}
-via a special date window shiny input value. For example, if the
-output id of a dygraph is `series` then the current date window
-can be read from \code{input$series_date_window} as an array of
-two date values (from and to).
+  Shiny applications can respond to changes in the \code{dateWindow} via a
+  special date window shiny input value. For example, if the output id of a
+  dygraph is `series` then the current date window can be read from
+  \code{input$series_date_window} as an array of two date values (from and
+  to).
 }
 \examples{
 library(dygraphs)
