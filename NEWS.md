@@ -17,6 +17,31 @@
   axes can use different scales (e.g. a linear y axis alongside a log-scale y2
   axis). Previously, setting `logscale` on either y axis put both in log scale.
 
+* `dyLegend()` gains `legendFollowOffsetX` and `legendFollowOffsetY` to
+  control where the legend is placed relative to the mouse when
+  `show = "follow"`.
+
+* `dyRangeSelector()` gains arguments to style every part of the range
+  selector: `gradientColor` and `lineWidth` for the mini plot, `alpha` and
+  `veilColor` for the veil over the unselected range, and
+  `backgroundStrokeColor`, `backgroundLineWidth`, `foregroundStrokeColor` and
+  `foregroundLineWidth` for its outlines.
+
+* `dyHighlight()` gains `highlightSeriesBackgroundColor` to set the colour the
+  background fades to when a series is highlighted, which is useful for charts
+  with dark backgrounds.
+
+* `dyCrosshair()` gains a `strokeStyle` argument to set the colour of the
+  crosshair.
+
+* `dyOptions()` gains `animateBackgroundFade`, to turn off the animated
+  background fade when highlighting series, and `resizable`, to let users
+  resize a chart by dragging its corner.
+
+* The bundled crosshair, rebase and unzoom plugins have been updated to their
+  dygraphs 2.2.2 versions. This fixes the crosshair being drawn outside the
+  plot area in some edge cases.
+
 # dygraphs 1.1.1.7
 
 * Added the ability for multiple series have different point shapes 
