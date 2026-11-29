@@ -12,6 +12,8 @@ dyLegend(
   labelsDiv = NULL,
   labelsSeparateLines = FALSE,
   hideOnMouseOut = TRUE,
+  legendFollowOffsetX = 50,
+  legendFollowOffsetY = -50,
   formatter = NULL
 )
 }
@@ -40,11 +42,19 @@ chart area. This option applies when \code{show} is set to "onmouseover".
 Note that this also affects the hiding of the \code{\link{dyHighlight}} on
 mouse out.}
 
-\item{formatter}{JavaScript function (provided as a string) which returns
-the HTML to display in the legend, replacing the default legend content.
-The function is passed a single \code{data} argument, described in the
-"Custom legend formatters" section below. As it replaces the default
-content entirely, the function is responsible for honouring any styling
+\item{legendFollowOffsetX}{Number of pixels to use as horizontal offset from
+the point for a “floating” legend ("follow" mode). This should be positive
+(to the right) because the legend flips over to the left side if it’s too
+wide.}
+
+\item{legendFollowOffsetY}{Number of pixels to use as vertical offset from
+the point for a “floating” legend ("follow" mode).}
+
+\item{formatter}{JavaScript function (provided as a string) which returns the
+HTML to display in the legend, replacing the default legend content. The
+function is passed a single \code{data} argument, described in the "Custom
+legend formatters" section below. As it replaces the default content
+entirely, the function is responsible for honouring any styling
 preferences such as \code{labelsSeparateLines}. Ignored when \code{show =
 "never"}.}
 }

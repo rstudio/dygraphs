@@ -19,13 +19,19 @@
 #'   chart area. This option applies when \code{show} is set to "onmouseover".
 #'   Note that this also affects the hiding of the \code{\link{dyHighlight}} on
 #'   mouse out.
-#' @param formatter JavaScript function (provided as a string) which returns
-#'   the HTML to display in the legend, replacing the default legend content.
-#'   The function is passed a single \code{data} argument, described in the
-#'   "Custom legend formatters" section below. As it replaces the default
-#'   content entirely, the function is responsible for honouring any styling
+#' @param formatter JavaScript function (provided as a string) which returns the
+#'   HTML to display in the legend, replacing the default legend content. The
+#'   function is passed a single \code{data} argument, described in the "Custom
+#'   legend formatters" section below. As it replaces the default content
+#'   entirely, the function is responsible for honouring any styling
 #'   preferences such as \code{labelsSeparateLines}. Ignored when \code{show =
 #'   "never"}.
+#' @param legendFollowOffsetX Number of pixels to use as horizontal offset from
+#'   the point for a “floating” legend ("follow" mode). This should be positive
+#'   (to the right) because the legend flips over to the left side if it’s too
+#'   wide.
+#' @param legendFollowOffsetY Number of pixels to use as vertical offset from
+#'   the point for a “floating” legend ("follow" mode).
 #'
 #' @section Custom legend formatters: The \code{data} object passed to
 #'   \code{formatter} has the following fields:
@@ -82,14 +88,18 @@
 #'   documentation} for additional details and examples.
 #'
 #' @export
-dyLegend <- function(dygraph,
-                     show = c("auto", "always", "onmouseover", "follow", "never"),
-                     width = 250,
-                     showZeroValues = TRUE,
-                     labelsDiv = NULL,
-                     labelsSeparateLines = FALSE,
-                     hideOnMouseOut = TRUE,
-                     formatter = NULL) {
+dyLegend <- function(
+  dygraph,
+  show = c("auto", "always", "onmouseover", "follow", "never"),
+  width = 250,
+  showZeroValues = TRUE,
+  labelsDiv = NULL,
+  labelsSeparateLines = FALSE,
+  hideOnMouseOut = TRUE,
+  legendFollowOffsetX = 50,
+  legendFollowOffsetY = -50,
+  formatter = NULL
+) {
   legend <- list()
   legend$legend <- match.arg(show)
   if (legend$legend == "never") {
@@ -104,6 +114,8 @@ dyLegend <- function(dygraph,
   legend$labelsSeparateLines <- labelsSeparateLines
   legend$hideOverlayOnMouseOut <- hideOnMouseOut
   legend$legendFormatter <- JS(formatter)
+  legend$legendFollowOffsetX <- legendFollowOffsetX
+  legend$legendFollowOffsetY <- legendFollowOffsetY
 
   # merge legend
   dygraph$x$attrs <- mergeLists(dygraph$x$attrs, legend)
