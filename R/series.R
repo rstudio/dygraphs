@@ -5,8 +5,6 @@
 #' explicitly. When no \code{dySeries} is specified for a plot then all series
 #' within the underlying data are plotted.
 #'
-#' @inheritParams dyOptions
-#'
 #' @param dygraph Dygraph to add a series definition to
 #' @param name Name of series within data set. If no name is specified then
 #'   series are bound to implicitly based on their order within the underlying
@@ -64,23 +62,24 @@
 #'   documentation} for additional details and examples.
 #'
 #' @export
-dySeries <- function(dygraph,
-                     name = NULL,
-                     label = NULL,
-                     color = NULL,
-                     axis = "y",
-                     stepPlot = NULL,
-                     stemPlot = NULL,
-                     fillGraph = NULL,
-                     drawPoints = NULL,
-                     pointSize = NULL,
-                     pointShape = NULL,
-                     strokeWidth = NULL,
-                     strokePattern = NULL,
-                     strokeBorderWidth = NULL,
-                     strokeBorderColor = NULL,
-                     plotter = NULL) {
-
+dySeries <- function(
+  dygraph,
+  name = NULL,
+  label = NULL,
+  color = NULL,
+  axis = "y",
+  stepPlot = NULL,
+  stemPlot = NULL,
+  fillGraph = NULL,
+  drawPoints = NULL,
+  pointSize = NULL,
+  pointShape = NULL,
+  strokeWidth = NULL,
+  strokePattern = NULL,
+  strokeBorderWidth = NULL,
+  strokeBorderColor = NULL,
+  plotter = NULL
+) {
   # get a reference to the underlying data and labels
   data <- attr(dygraph$x, "data")
   labels <- names(data)
@@ -118,10 +117,10 @@ dySeries <- function(dygraph,
   if (length(cols) != length(name)) {
     stop(
       "One or more of the specified series were not found. ",
-      "Valid series names are: ", paste(labels[-1], collapse = ", ")
+      "Valid series names are: ",
+      paste(labels[-1], collapse = ", ")
     )
   }
-
 
   # Data series named here are "consumed" from the automatically generated
   # list of series (they'll be added back in below)
@@ -148,13 +147,11 @@ dySeries <- function(dygraph,
   series$options$strokeBorderColor <- strokeBorderColor
   series$options$plotter <- JS(plotter)
 
-
   # copy attrs for modification
   attrs <- dygraph$x$attrs
 
   # resolve multi-series
   if (length(series$name) == 3) {
-
     # find column indexes within the data
     cols <- integer(3)
     for (i in 1:3) {
@@ -196,12 +193,13 @@ dySeries <- function(dygraph,
 
     # compensating for the bug whereas a single series dygraph with specified color
     # shows up as black since the DateTime series tries to take the first color
-    if (length(colors) == 1) colors <- c(colors, colors)
+    if (length(colors) == 1) {
+      colors <- c(colors, colors)
+    }
 
     attrs$colors <- colors
     names(attrs$colors) <- NULL
   }
-
 
   # default the label if we need to
   if (is.null(series$label)) {
@@ -220,8 +218,16 @@ dySeries <- function(dygraph,
   # set point shape
   if (!is.null(pointShape)) {
     shapes <- c(
-      "dot", "triangle", "square", "diamond", "pentagon",
-      "hexagon", "circle", "star", "plus", "ex"
+      "dot",
+      "triangle",
+      "square",
+      "diamond",
+      "pentagon",
+      "hexagon",
+      "circle",
+      "star",
+      "plus",
+      "ex"
     )
 
     if (!is.element(pointShape, shapes)) {
@@ -274,7 +280,6 @@ dySeries <- function(dygraph,
 #'
 #' @export
 dySeriesData <- function(dygraph, name, values) {
-
   # add values
   data <- attr(dygraph$x, "data")
   data[[name]] <- values
@@ -297,13 +302,12 @@ toMultiSeries <- function(lower, value, upper) {
 
 # provide a custom plotter if stemPlot has been specified
 resolveStemPlot <- function(stemPlot, plotter) {
-
   # check for stemPlot argument
   if (isTRUE(stemPlot)) {
-
     # verify that a custom plotter hasn't been specified
     if (!is.null(plotter)) {
-      stop("stemPlot provides it's own plotter so is incompatible with ",
+      stop(
+        "stemPlot provides it's own plotter so is incompatible with ",
         "specifying a custom plotter",
         call. = FALSE
       )
@@ -335,7 +339,6 @@ resolveStemPlot <- function(stemPlot, plotter) {
 }
 
 dygraphColors <- function(dygraph, num) {
-
   # These are used for when no custom colors are specified.
   sat <- dygraph$x$attrs$colorSaturation %||% 1.0
   val <- dygraph$x$attrs$colorValue %||% 0.5

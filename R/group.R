@@ -14,9 +14,6 @@
 #' be used to apply a grouped custom plotter - i.e., multi-column plotter - to a subset of the
 #' dygraph data series.
 #'
-#' @inheritParams dySeries
-#' @inheritParams dyOptions
-#'
 #' @param dygraph Dygraph to add a series definition to
 #' @param name character vector of the series within data set. If no name is specified then
 #'   series are bound to implicitly based on their order within the underlying
@@ -77,30 +74,31 @@
 #'   documentation} for additional details and examples.
 #'
 #' @export
-dyGroup <- function(dygraph,
-                    name = NULL,
-                    label = NULL,
-                    color = NULL,
-                    axis = "y",
-                    stepPlot = NULL,
-                    stemPlot = NULL,
-                    fillGraph = NULL,
-                    drawPoints = NULL,
-                    pointSize = NULL,
-                    pointShape = NULL,
-                    strokeWidth = NULL,
-                    strokePattern = NULL,
-                    strokeBorderWidth = NULL,
-                    strokeBorderColor = NULL,
-                    plotter = NULL) {
-
-
+dyGroup <- function(
+  dygraph,
+  name = NULL,
+  label = NULL,
+  color = NULL,
+  axis = "y",
+  stepPlot = NULL,
+  stemPlot = NULL,
+  fillGraph = NULL,
+  drawPoints = NULL,
+  pointSize = NULL,
+  pointShape = NULL,
+  strokeWidth = NULL,
+  strokePattern = NULL,
+  strokeBorderWidth = NULL,
+  strokeBorderColor = NULL,
+  plotter = NULL
+) {
   # get a reference to the underlying data and labels
   data <- attr(dygraph$x, "data")
   labels <- names(data)
 
-  if (length(plotter) > 1) message("dyGroup: pass only a single plotter option")
-
+  if (length(plotter) > 1) {
+    message("dyGroup: pass only a single plotter option")
+  }
 
   # auto-bind name if necessary
   autobind <- attr(dygraph$x, "autoSeries")
@@ -135,7 +133,8 @@ dyGroup <- function(dygraph,
   if (length(cols) != length(name)) {
     stop(
       "One or more of the specified series were not found. ",
-      "Valid series names are: ", paste(labels[-1], collapse = ", ")
+      "Valid series names are: ",
+      paste(labels[-1], collapse = ", ")
     )
   }
 
@@ -145,12 +144,13 @@ dyGroup <- function(dygraph,
   dygraph$x$data <- dygraph$x$data[-c(cols)]
   dygraph$x$attrs$labels <- dygraph$x$attrs$labels[-c(cols)]
 
-
   # MUST turn off native stacking option, as underlying dygraph
   # will include custom-plotted points in the stacked calculation
   if (length(dygraph$x$attrs$stackedGraph) > 0) {
     if (dygraph$x$attrs$stackedGraph) {
-      warning("dyGroup is incompatible with stackedGraph... stackedGraph now FALSE")
+      warning(
+        "dyGroup is incompatible with stackedGraph... stackedGraph now FALSE"
+      )
     }
 
     dygraph$x$attrs$stackedGraph <- FALSE
@@ -170,7 +170,6 @@ dyGroup <- function(dygraph,
 
   # repeat (most of) the steps from dySeries, just in a loop
   for (i in 1:l) {
-
     # create series object
     series <- list()
     series$name <- name[i]
@@ -181,9 +180,9 @@ dyGroup <- function(dygraph,
       # for the axis, however, we enforce the same axis across all series named
       # in the group.  We can't stop the user from changing the axis of one or more
       # series later, but at least we can control for some mistakes here
-      series$options$axis <- rep(match.arg(axis, c("y", "y2")),
-        length.out = l
-      )[1]
+      series$options$axis <- rep(match.arg(axis, c("y", "y2")), length.out = l)[
+        1
+      ]
       if (!is.null(stepPlot)) {
         series$options$stepPlot <- rep(stepPlot, length.out = l)[i]
       }
@@ -205,15 +204,24 @@ dyGroup <- function(dygraph,
       }
 
       if (!is.null(strokePattern)) {
-        series$options$strokePattern <- rep(resolveStrokePattern(strokePattern), length.out = l)[i]
+        series$options$strokePattern <- rep(
+          resolveStrokePattern(strokePattern),
+          length.out = l
+        )[i]
       }
 
       if (!is.null(strokeBorderWidth)) {
-        series$options$strokeBorderWidth <- rep(strokeBorderWidth, length.out = l)[i]
+        series$options$strokeBorderWidth <- rep(
+          strokeBorderWidth,
+          length.out = l
+        )[i]
       }
 
       if (!is.null(strokeBorderColor)) {
-        series$options$strokeBorderColor <- rep(strokeBorderColor, length.out = l)[i]
+        series$options$strokeBorderColor <- rep(
+          strokeBorderColor,
+          length.out = l
+        )[i]
       }
 
       # one can use this to pass a group plotter or any combination of individual series plotters
@@ -242,7 +250,9 @@ dyGroup <- function(dygraph,
 
       # compensating for the bug whereas a single series dygraph with specified color
       # shows up as black since the DateTime series tries to take the first color
-      if (length(colors) == 1) colors <- c(colors, colors)
+      if (length(colors) == 1) {
+        colors <- c(colors, colors)
+      }
 
       attrs$colors <- colors
       names(attrs$colors) <- NULL
@@ -269,8 +279,16 @@ dyGroup <- function(dygraph,
     # set point shape
     if (!is.null(pointShape[i])) {
       shapes <- c(
-        "dot", "triangle", "square", "diamond", "pentagon",
-        "hexagon", "circle", "star", "plus", "ex"
+        "dot",
+        "triangle",
+        "square",
+        "diamond",
+        "pentagon",
+        "hexagon",
+        "circle",
+        "star",
+        "plus",
+        "ex"
       )
 
       if (!is.element(pointShape[i], shapes)) {

@@ -11,6 +11,12 @@
 #'   element vector [earliest, latest], where earliest/latest objects
 #'   convertible via \code{as.POSIXct}.
 #'
+#' @param alpha The transparency of the veil that is drawn over the unselected
+#'   portions of the range selector mini plot. A value of 0 represents full
+#'   transparency and the unselected portions of the mini plot will appear as
+#'   normal. A value of 1 represents full opacity and the unselected portions of
+#'   the mini plot will be hidden.
+#'
 #' @param height Height, in pixels, of the range selector widget.
 #'
 #' @param fillColor The range selector mini plot fill color. This can be of the

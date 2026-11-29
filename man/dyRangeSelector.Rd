@@ -49,6 +49,12 @@ disable the gradient and fill with one single color.}
 
 \item{lineWidth}{The width of the range selector mini plot line.}
 
+\item{alpha}{The transparency of the veil that is drawn over the unselected
+portions of the range selector mini plot. A value of 0 represents full
+transparency and the unselected portions of the mini plot will appear as
+normal. A value of 1 represents full opacity and the unselected portions of
+the mini plot will be hidden.}
+
 \item{backgroundLineWidth}{The width of the lines below and on both sides of
 the range selector mini plot.}
 

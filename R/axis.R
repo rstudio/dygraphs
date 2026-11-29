@@ -4,8 +4,6 @@
 #' default global setting (as determined by \code{\link{dyOptions}}) when not
 #' specified explicitly.
 #'
-#' @inheritParams dyOptions
-#'
 #' @param dygraph Dygraph to add an axis definition to
 #' @param name Axis name ('x', 'y', or 'y2')
 #' @param label Label to display for axis (defaults to none).
@@ -87,28 +85,30 @@
 #'   dyAxis("y", label = "Temp (F)", valueRange = c(40, 60)) %>%
 #'   dyOptions(axisLineWidth = 1.5, fillGraph = TRUE, drawGrid = FALSE)
 #' @export
-dyAxis <- function(dygraph,
-                   name,
-                   label = NULL,
-                   valueRange = NULL,
-                   logscale = NULL,
-                   ticker = NULL,
-                   rangePad = NULL,
-                   labelWidth = NULL,
-                   labelHeight = NULL,
-                   axisHeight = NULL,
-                   axisLineColor = NULL,
-                   axisLineWidth = NULL,
-                   pixelsPerLabel = NULL,
-                   axisLabelColor = NULL,
-                   axisLabelFontSize = NULL,
-                   axisLabelWidth = NULL,
-                   axisLabelFormatter = NULL,
-                   valueFormatter = NULL,
-                   drawGrid = NULL,
-                   gridLineColor = NULL,
-                   gridLineWidth = NULL,
-                   independentTicks = NULL) {
+dyAxis <- function(
+  dygraph,
+  name,
+  label = NULL,
+  valueRange = NULL,
+  logscale = NULL,
+  ticker = NULL,
+  rangePad = NULL,
+  labelWidth = NULL,
+  labelHeight = NULL,
+  axisHeight = NULL,
+  axisLineColor = NULL,
+  axisLineWidth = NULL,
+  pixelsPerLabel = NULL,
+  axisLabelColor = NULL,
+  axisLabelFontSize = NULL,
+  axisLabelWidth = NULL,
+  axisLabelFormatter = NULL,
+  valueFormatter = NULL,
+  drawGrid = NULL,
+  gridLineColor = NULL,
+  gridLineWidth = NULL,
+  independentTicks = NULL
+) {
   if (!name %in% c("x", "y", "y2")) {
     stop("Axis name must be 'x', 'y', or 'y2'")
   }
