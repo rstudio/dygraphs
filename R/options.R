@@ -26,8 +26,8 @@
 #'   option can also be set on a per-series basis.
 #' @param pointShape The shape of the dot to draw. Can be one of the following:
 #'   "dot" (default), "triangle", "square", "diamond", "pentagon", "hexagon",
-#'   "circle", "star", "plus" or "ex". This option can also be set on a per-series
-#'   basis.
+#'   "circle", "star", "plus" or "ex". This option can also be set on a
+#'   per-series basis.
 #' @param drawGapEdgePoints Draw points at the edges of gaps in the data. This
 #'   improves visibility of small data segments or other data irregularities.
 #' @param connectSeparatedPoints Usually, when dygraphs encounters a missing
@@ -78,9 +78,9 @@
 #'   axis at the X=0 position if those positions are inside the graph's visible
 #'   area. Otherwise, draw the axes at the bottom or left graph edge as usual.
 #' @param logscale When set the graph shows all y-axes in log scale. Any values
-#'   less than or equal to zero are not displayed. To use log scale for a
-#'   single axis (e.g. only the y2 axis, or the x-axis), use the
-#'   \code{logscale} argument of \code{\link{dyAxis}} instead.
+#'   less than or equal to zero are not displayed. To use log scale for a single
+#'   axis (e.g. only the y2 axis, or the x-axis), use the \code{logscale}
+#'   argument of \code{\link{dyAxis}} instead.
 #' @param axisTickSize The spacing between axis labels and tick marks.
 #' @param axisLineColor Color of the x- and y-axis lines. Accepts any value
 #'   which the HTML canvas strokeStyle attribute understands, e.g. 'black' or
@@ -154,73 +154,76 @@
 #'   (zoom level) when updating an existing dygraph with new data and/or
 #'   options.
 #' @param disableZoom Set this option to disable click and drag zooming.
+#' @param animateBackgroundFade Activate an animation effect for a gradual fade.
 #'
 #' @return dygraph with additional options
 #'
-#' @note See the \href{https://rstudio.github.io/dygraphs/}{online documentation}
-#'   for additional details and examples.
+#' @note See the \href{https://rstudio.github.io/dygraphs/}{online
+#'   documentation} for additional details and examples.
 #'
 #' @export
-dyOptions <- function(dygraph,
-                      stackedGraph = FALSE,
-                      fillGraph = FALSE,
-                      fillAlpha = 0.15,
-                      stepPlot = FALSE,
-                      stemPlot = FALSE,
-                      drawPoints = FALSE,
-                      pointSize = 1.0,
-                      pointShape = c(
-                        "dot",
-                        "triangle",
-                        "square",
-                        "diamond",
-                        "pentagon",
-                        "hexagon",
-                        "circle",
-                        "star",
-                        "plus",
-                        "ex"
-                      ),
-                      drawGapEdgePoints = FALSE,
-                      connectSeparatedPoints = FALSE,
-                      strokeWidth = 1.0,
-                      strokePattern = NULL,
-                      strokeBorderWidth = NULL,
-                      strokeBorderColor = "white",
-                      plotter = NULL,
-                      colors = NULL,
-                      colorValue = 0.5,
-                      colorSaturation = 1.0,
-                      drawXAxis = TRUE,
-                      drawYAxis = TRUE,
-                      includeZero = FALSE,
-                      drawAxesAtZero = FALSE,
-                      logscale = FALSE,
-                      axisTickSize = 3.0,
-                      axisLineColor = "black",
-                      axisLineWidth = 0.3,
-                      axisLabelColor = "black",
-                      axisLabelFontSize = 14,
-                      axisLabelWidth = 60,
-                      drawGrid = TRUE,
-                      gridLineColor = NULL,
-                      gridLineWidth = 0.3,
-                      titleHeight = NULL,
-                      rightGap = 5,
-                      digitsAfterDecimal = 2,
-                      labelsKMB = FALSE,
-                      labelsKMG2 = FALSE,
-                      labelsUTC = FALSE,
-                      maxNumberWidth = 6,
-                      sigFigs = NULL,
-                      panEdgeFraction = NULL,
-                      animatedZooms = FALSE,
-                      mobileDisableYTouch = TRUE,
-                      timingName = NULL,
-                      useDataTimezone = FALSE,
-                      retainDateWindow = FALSE,
-                      disableZoom = FALSE) {
-
+dyOptions <- function(
+  dygraph,
+  stackedGraph = FALSE,
+  fillGraph = FALSE,
+  fillAlpha = 0.15,
+  stepPlot = FALSE,
+  stemPlot = FALSE,
+  drawPoints = FALSE,
+  pointSize = 1.0,
+  pointShape = c(
+    "dot",
+    "triangle",
+    "square",
+    "diamond",
+    "pentagon",
+    "hexagon",
+    "circle",
+    "star",
+    "plus",
+    "ex"
+  ),
+  drawGapEdgePoints = FALSE,
+  connectSeparatedPoints = FALSE,
+  strokeWidth = 1.0,
+  strokePattern = NULL,
+  strokeBorderWidth = NULL,
+  strokeBorderColor = "white",
+  plotter = NULL,
+  colors = NULL,
+  colorValue = 0.5,
+  colorSaturation = 1.0,
+  drawXAxis = TRUE,
+  drawYAxis = TRUE,
+  includeZero = FALSE,
+  drawAxesAtZero = FALSE,
+  logscale = FALSE,
+  axisTickSize = 3.0,
+  axisLineColor = "black",
+  axisLineWidth = 0.3,
+  axisLabelColor = "black",
+  axisLabelFontSize = 14,
+  axisLabelWidth = 60,
+  drawGrid = TRUE,
+  gridLineColor = NULL,
+  gridLineWidth = 0.3,
+  titleHeight = NULL,
+  rightGap = 5,
+  digitsAfterDecimal = 2,
+  labelsKMB = FALSE,
+  labelsKMG2 = FALSE,
+  labelsUTC = FALSE,
+  maxNumberWidth = 6,
+  sigFigs = NULL,
+  panEdgeFraction = NULL,
+  animatedZooms = FALSE,
+  mobileDisableYTouch = TRUE,
+  timingName = NULL,
+  useDataTimezone = FALSE,
+  retainDateWindow = FALSE,
+  disableZoom = FALSE,
+  animateBackgroundFade = TRUE
+) {
   # validate that labelsUTC and useDataTimezone aren't specified together
   if (!missing(labelsUTC) && !missing(useDataTimezone)) {
     stop("You cannot specify both labelsUTC and useDateTimezone (choose one)")
@@ -278,6 +281,7 @@ dyOptions <- function(dygraph,
     options$retainDateWindow <- retainDateWindow
   }
   options$disableZoom <- disableZoom
+  options$animateBackgroundFade <- animateBackgroundFade
 
   # merge options into attrs
   dygraph$x$attrs <- mergeLists(dygraph$x$attrs, options)

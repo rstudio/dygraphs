@@ -53,7 +53,8 @@ dyOptions(
   timingName = NULL,
   useDataTimezone = FALSE,
   retainDateWindow = FALSE,
-  disableZoom = FALSE
+  disableZoom = FALSE,
+  animateBackgroundFade = TRUE
 )
 }
 \arguments{
@@ -89,8 +90,8 @@ option can also be set on a per-series basis.}
 
 \item{pointShape}{The shape of the dot to draw. Can be one of the following:
 "dot" (default), "triangle", "square", "diamond", "pentagon", "hexagon",
-"circle", "star", "plus" or "ex". This option can also be set on a per-series
-basis.}
+"circle", "star", "plus" or "ex". This option can also be set on a
+per-series basis.}
 
 \item{drawGapEdgePoints}{Draw points at the edges of gaps in the data. This
 improves visibility of small data segments or other data irregularities.}
@@ -156,9 +157,9 @@ axis at the X=0 position if those positions are inside the graph's visible
 area. Otherwise, draw the axes at the bottom or left graph edge as usual.}
 
 \item{logscale}{When set the graph shows all y-axes in log scale. Any values
-less than or equal to zero are not displayed. To use log scale for a
-single axis (e.g. only the y2 axis, or the x-axis), use the
-\code{logscale} argument of \code{\link{dyAxis}} instead.}
+less than or equal to zero are not displayed. To use log scale for a single
+axis (e.g. only the y2 axis, or the x-axis), use the \code{logscale}
+argument of \code{\link{dyAxis}} instead.}
 
 \item{axisTickSize}{The spacing between axis labels and tick marks.}
 
@@ -256,6 +257,8 @@ the client workstation. Note that this option is incompatible with
 options.}
 
 \item{disableZoom}{Set this option to disable click and drag zooming.}
+
+\item{animateBackgroundFade}{Activate an animation effect for a gradual fade.}
 }
 \value{
 dygraph with additional options
@@ -264,6 +267,6 @@ dygraph with additional options
 Add options to a dygraph plot.
 }
 \note{
-See the \href{https://rstudio.github.io/dygraphs/}{online documentation}
-  for additional details and examples.
+See the \href{https://rstudio.github.io/dygraphs/}{online
+  documentation} for additional details and examples.
 }
