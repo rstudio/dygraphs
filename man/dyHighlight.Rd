@@ -8,6 +8,7 @@ dyHighlight(
   dygraph,
   highlightCircleSize = 3,
   highlightSeriesBackgroundAlpha = 0.5,
+  highlightSeriesBackgroundColor = "#FFFFFF",
   highlightSeriesOpts = list(),
   hideOnMouseOut = TRUE
 )
@@ -20,6 +21,9 @@ highlighted points.}
 
 \item{highlightSeriesBackgroundAlpha}{Fade the background while highlighting
 series. 1=fully visible background (disable fading), 0=hidden background
+(show highlighted series only).}
+
+\item{highlightSeriesBackgroundColor}{The colour to fade the background to
 (show highlighted series only).}
 
 \item{highlightSeriesOpts}{When set, the options from this list are applied

@@ -10,6 +10,8 @@
 #' @param highlightSeriesBackgroundAlpha Fade the background while highlighting
 #'   series. 1=fully visible background (disable fading), 0=hidden background
 #'   (show highlighted series only).
+#' @param highlightSeriesBackgroundColor The colour to fade the background to
+#'   (show highlighted series only).
 #' @param highlightSeriesOpts When set, the options from this list are applied
 #'   to the series closest to the mouse pointer for interactive highlighting.
 #'   Example: list(strokeWidth = 3). See the documentation on
@@ -34,14 +36,18 @@
 #' documentation} for additional details and examples.
 #'
 #' @export
-dyHighlight <- function(dygraph,
-                        highlightCircleSize = 3,
-                        highlightSeriesBackgroundAlpha = 0.5,
-                        highlightSeriesOpts = list(),
-                        hideOnMouseOut = TRUE) {
+dyHighlight <- function(
+  dygraph,
+  highlightCircleSize = 3,
+  highlightSeriesBackgroundAlpha = 0.5,
+  highlightSeriesBackgroundColor = "#FFFFFF",
+  highlightSeriesOpts = list(),
+  hideOnMouseOut = TRUE
+) {
   highlight <- list()
   highlight$highlightCircleSize <- highlightCircleSize
   highlight$highlightSeriesBackgroundAlpha <- highlightSeriesBackgroundAlpha
+  highlight$highlightSeriesBackgroundColor <- highlightSeriesBackgroundColor
   highlight$highlightSeriesOpts <- highlightSeriesOpts
   highlight$hideOverlayOnMouseOut <- hideOnMouseOut
 
