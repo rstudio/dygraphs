@@ -18,7 +18,7 @@ the data series (if any) are rendered with line plotter:
 
 ``` r
 
-m <- cbind(m, apply(m[, 1:3], 1, mean))
+m <- cbind(m, rowMeans(m))
 colnames(m)[5] <- "Mean"
 dygraph(m) |>
   dyCandlestick()

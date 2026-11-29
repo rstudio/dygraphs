@@ -2,8 +2,110 @@
 
 ## dygraphs (development version)
 
-- Fix bug which incorrectly formatted dates in non-glibc systems
-  (e.g. OpenBSD)
+### dygraphs JavaScript library 2.2.2
+
+- The bundled dygraphs JavaScript library has been updated from 1.1.1 to
+  2.2.2, the first update in many years. Most charts look and behave
+  exactly as before, but see “Breaking changes” below.
+
+### Breaking changes
+
+- dygraphs 2.x changes some interactive behaviour:
+
+  - Double-clicking a chart now zooms all the way out, ignoring any
+    `valueRange` set with
+    [`dyAxis()`](https://rstudio.github.io/dygraphs/reference/dyAxis.md).
+
+  - The legend in `dyLegend(show = "follow")` is positioned slightly
+    differently. Use the new `legendFollowOffsetX` and
+    `legendFollowOffsetY` arguments to adjust it.
+
+  - Internet Explorer 10 and earlier are no longer supported.
+
+- Custom JavaScript passed to dygraphs (e.g. callbacks, formatters or
+  tickers supplied via `JS()`, or third-party plugins) that relies on
+  dygraphs 1.x internals may need updating. A compatibility shim
+  restores the 1.x globals used by this package’s own plotters and
+  plugins (e.g. `Dygraph.Interaction`, `Dygraph.createIterator`,
+  `Dygraph.TICK_PLACEMENT`, `DygraphLayout` and
+  `DygraphCanvasRenderer`), which also covers the most common uses in
+  user code.
+
+- `dyAxis(logscale = )` now applies to the named axis only, so the y and
+  y2 axes can use different scales. Previously, setting `logscale` on
+  either y axis put both in log scale; use `dyOptions(logscale = TRUE)`
+  for that.
+
+### New features
+
+- [`dyAxis()`](https://rstudio.github.io/dygraphs/reference/dyAxis.md):
+
+  - Gains `drawAxis` to hide any individual axis, including the
+    secondary y axis.
+
+  - The `ticker` argument can now use dygraphs’ built-in
+    `"Dygraph.integerTicks"` ticker to only place ticks at whole
+    numbers.
+
+- [`dyLegend()`](https://rstudio.github.io/dygraphs/reference/dyLegend.md):
+
+  - Gains `formatter` for supplying a custom JavaScript legend formatter
+    (dygraphs’ `legendFormatter` option), giving full control over the
+    legend’s content.
+
+  - Gains `legendFollowOffsetX` and `legendFollowOffsetY` to control
+    where the legend is placed relative to the mouse when
+    `show = "follow"`.
+
+- [`dyRangeSelector()`](https://rstudio.github.io/dygraphs/reference/dyRangeSelector.md)
+  gains arguments to style every part of the range selector:
+  `gradientColor` and `lineWidth` for the mini plot, `alpha` and
+  `veilColor` for the veil over the unselected range, and
+  `backgroundStrokeColor`, `backgroundLineWidth`,
+  `foregroundStrokeColor` and `foregroundLineWidth` for its outlines.
+
+- [`dyHighlight()`](https://rstudio.github.io/dygraphs/reference/dyHighlight.md)
+  gains `highlightSeriesBackgroundColor` to set the colour the
+  background fades to when a series is highlighted, which is useful for
+  charts with dark backgrounds.
+
+- [`dyOptions()`](https://rstudio.github.io/dygraphs/reference/dyOptions.md):
+
+  - Gains `animateBackgroundFade` to turn off the animated background
+    fade when highlighting series.
+
+  - Gains `resizable` to let users resize a chart by dragging its
+    corner.
+
+  - Gains `pixelRatio` to override the resolution charts are drawn at.
+    Lowering it (e.g. to 1) can make large charts faster to draw on
+    high-DPI and mobile screens, at the expense of sharpness.
+
+- [`dyCrosshair()`](https://rstudio.github.io/dygraphs/reference/dyCrosshair.md)
+  gains `strokeStyle` to set the colour of the crosshair.
+
+### Minor improvements and bug fixes
+
+- The bundled crosshair, rebase and unzoom plugins have been updated to
+  their dygraphs 2.2.2 versions. This fixes the crosshair being drawn
+  outside the plot area in some edge cases.
+
+- `dyLegend(width = )` and the `axisLabelColor` argument of
+  [`dyOptions()`](https://rstudio.github.io/dygraphs/reference/dyOptions.md)
+  and
+  [`dyAxis()`](https://rstudio.github.io/dygraphs/reference/dyAxis.md)
+  continue to work, despite dygraphs 2.x dropping the underlying
+  options; they are now applied via CSS.
+
+- [`dyOptions()`](https://rstudio.github.io/dygraphs/reference/dyOptions.md)
+  now only sets `drawXAxis` and `drawYAxis` when they’re supplied, so a
+  later
+  [`dyOptions()`](https://rstudio.github.io/dygraphs/reference/dyOptions.md)
+  call no longer re-shows an axis hidden with
+  `dyAxis(drawAxis = FALSE)`.
+
+- Fix bug which incorrectly formatted dates in non-glibc systems (e.g.
+  OpenBSD).
 
 ## dygraphs 1.1.1.7
 

@@ -33,3 +33,19 @@ stroke width of highlighted series to 3:
 dygraph(lungDeaths, main = "Deaths from Lung Disease (UK)") |>
   dyHighlight(highlightSeriesOpts = list(strokeWidth = 3))
 ```
+
+By default the background fades towards white. You can choose another
+colour with `highlightSeriesBackgroundColor`, which is particularly
+useful for charts with a dark background. The fade is animated by
+default; to make it instant, set `animateBackgroundFade = FALSE` in
+[`dyOptions()`](https://rstudio.github.io/dygraphs/reference/dyOptions.md):
+
+``` r
+
+dygraph(lungDeaths, main = "Deaths from Lung Disease (UK)") |>
+  dyHighlight(
+    highlightSeriesBackgroundColor = "gray",
+    highlightSeriesBackgroundAlpha = 0.3
+  ) |>
+  dyOptions(animateBackgroundFade = FALSE)
+```

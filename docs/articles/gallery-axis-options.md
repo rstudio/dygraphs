@@ -109,3 +109,74 @@ dygraph(weather) |>
   dyAxis("y2", label = "Rainfall", independentTicks = TRUE) |>
   dySeries("rainfall", axis = "y2")
 ```
+
+## Hiding Axes
+
+Any axis can be hidden with `dyAxis(drawAxis = FALSE)`, which removes
+its line, ticks and labels and gives the space to the chart. For
+example, to plot two series on separate scales without showing the
+second scale:
+
+``` r
+
+dygraph(weather) |>
+  dyAxis("y", label = "Temperature (C)") |>
+  dyAxis("y2", independentTicks = TRUE, drawAxis = FALSE) |>
+  dySeries("rainfall", axis = "y2")
+```
+
+The `drawXAxis` and `drawYAxis` arguments to
+[`dyOptions()`](https://rstudio.github.io/dygraphs/reference/dyOptions.md)
+are shortcuts for hiding the x and (primary) y axes.
+
+## Integer Ticks
+
+By default dygraphs chooses “nice” tick values, which can include
+fractions even when the data can only take whole numbers. For count
+data, use the built-in `Dygraph.integerTicks` ticker to only place ticks
+at whole numbers:
+
+``` r
+
+goals <- ts(
+  c(0, 1, 2, 1, 0, 1, 2, 2, 1, 0, 2, 1),
+  start = c(2020, 1),
+  frequency = 12
+)
+
+dygraph(goals, main = "Goals per Match") |>
+  dyAxis("y", ticker = "Dygraph.integerTicks")
+```
+
+Without the custom ticker, this chart would have ticks at 0, 0.2, 0.4
+and so on up to 2.
+
+## Log Scales
+
+To show every y-axis in log scale use `dyOptions(logscale = TRUE)`. To
+use a log scale for a single axis, pass `logscale` to
+[`dyAxis()`](https://rstudio.github.io/dygraphs/reference/dyAxis.md)
+instead. This makes it possible to combine a linear axis with a
+log-scale axis, which is handy when one series spans several orders of
+magnitude and the other doesn’t.
+
+``` r
+
+growth <- ts(
+  frequency = 12, start = c(1980, 1),
+  data = 10^seq(0, 4, length.out = 24)
+)
+level <- ts(
+  frequency = 12, start = c(1980, 1),
+  data = 50 + 10 * sin(seq(0, 4 * pi, length.out = 24))
+)
+
+dygraph(cbind(level, growth)) |>
+  dyAxis("y", label = "Level") |>
+  dyAxis("y2", label = "Growth (log scale)", logscale = TRUE, independentTicks = TRUE) |>
+  dySeries("growth", axis = "y2")
+```
+
+Note that `dyOptions(logscale = TRUE)` applies to every y-axis and can’t
+be switched off for an individual axis with `dyAxis(logscale = FALSE)`,
+so leave the global option unset when mixing scales.

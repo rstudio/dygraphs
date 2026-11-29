@@ -54,7 +54,10 @@ dyOptions(
   timingName = NULL,
   useDataTimezone = FALSE,
   retainDateWindow = FALSE,
-  disableZoom = FALSE
+  disableZoom = FALSE,
+  animateBackgroundFade = TRUE,
+  resizable = c("no", "passive", "horizontal", "vertical", "both"),
+  pixelRatio = NULL
 )
 ```
 
@@ -188,7 +191,8 @@ dyOptions(
 
   Whether to draw the y-axis. Setting this to false also prevents y-axis
   ticks from being drawn and reclaims the space for the chart
-  grid/lines.
+  grid/lines. This applies to the primary y-axis only; to hide the
+  secondary y-axis use `dyAxis("y2", drawAxis = FALSE)`.
 
 - includeZero:
 
@@ -205,8 +209,11 @@ dyOptions(
 
 - logscale:
 
-  When set the graph shows the y-axis in log scale. Any values less than
-  or equal to zero are not displayed.
+  When set the graph shows all y-axes in log scale. Any values less than
+  or equal to zero are not displayed. To use log scale for a single axis
+  (e.g. only the y2 axis, or the x-axis), use the `logscale` argument of
+  [`dyAxis`](https://rstudio.github.io/dygraphs/reference/dyAxis.md)
+  instead.
 
 - axisTickSize:
 
@@ -349,6 +356,31 @@ dyOptions(
 - disableZoom:
 
   Set this option to disable click and drag zooming.
+
+- animateBackgroundFade:
+
+  Whether to animate the background fade when series are highlighted
+  (see
+  [`dyHighlight`](https://rstudio.github.io/dygraphs/reference/dyHighlight.md)).
+  Set to `FALSE` to fade the background instantly.
+
+- resizable:
+
+  Whether to add a ResizeObserver to the container div ("passive") and
+  additionally make it resizable ("horizontal", "vertical", "both"). The
+  default, "no", does neither. In any case, if the container div has CSS
+  "overflow:visible;" it will be changed to "overflow:hidden;" to make
+  CSS resizing possible. Note that this is distinct from resizing the
+  graph when the window size changes, which is always active; this
+  feature adds user-resizable “handles” to the container div.
+
+- pixelRatio:
+
+  Overrides the pixel ratio used to scale the chart's canvases. By
+  default (`NULL`) this matches the screen's device pixel ratio, so
+  charts are drawn at full resolution on high-DPI displays. Setting a
+  lower value such as 1 can make large charts faster to draw, especially
+  on mobile devices, at the expense of sharpness.
 
 ## Value
 

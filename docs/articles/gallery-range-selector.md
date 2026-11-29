@@ -34,6 +34,41 @@ dygraph(nhtemp, main = "New Haven Temperatures") |>
   dyRangeSelector(height = 20, strokeColor = "")
 ```
 
+## Styling the Range Selector
+
+Every part of the range selector can be styled:
+
+- The mini plot is controlled by `fillColor`, `strokeColor` and
+  `lineWidth`. The fill is a gradient from `gradientColor` at the top to
+  `fillColor` at the bottom; set `gradientColor = ""` to use a solid
+  fill.
+- The veil drawn over the unselected part of the range is controlled by
+  `alpha` (its opacity) or, for full control, `veilColor`, which takes
+  any CSS colour and overrides `alpha`.
+- The outlines are controlled by `backgroundStrokeColor` and
+  `backgroundLineWidth` (the lines below and on either side of the mini
+  plot) and `foregroundStrokeColor` and `foregroundLineWidth` (the
+  outline of the selected range).
+
+Here we style the range selector to match a series colour and use a
+darker veil, which is easiest to see after zooming in:
+
+``` r
+
+dygraph(nhtemp, main = "New Haven Temperatures") |>
+  dyOptions(colors = "darkorange") |>
+  dyRangeSelector(
+    dateWindow = c("1920-01-01", "1960-01-01"),
+    fillColor = "darkorange",
+    strokeColor = "darkorange",
+    gradientColor = "",
+    lineWidth = 1,
+    veilColor = "rgba(0, 0, 0, 0.25)",
+    foregroundStrokeColor = "darkorange",
+    backgroundStrokeColor = "lightgray"
+  )
+```
+
 ## Shiny Date Input
 
 Shiny applications can respond to changes in the `dateWindow` via a

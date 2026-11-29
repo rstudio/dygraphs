@@ -57,22 +57,23 @@ The `dyCrosshair` plugin draws a crosshair line over the point closest
 to the mouse when the user hovers over the graph (see the JavaScript
 source code for the plugin here:
 <https://github.com/rstudio/dygraphs/blob/master/inst/plugins/crosshair.js>).
-The plugin includes a “direction” option that is provided as an argument
-to the R wrapper function and then forwarded to the plugin using the
-“options” argument to
+The plugin includes “direction” and “strokeStyle” (colour) options that
+are provided as arguments to the R wrapper function and then forwarded
+to the plugin using the “options” argument to
 [`dyPlugin()`](https://rstudio.github.io/dygraphs/reference/dyPlugin.md).
 
 ``` r
 
 dyCrosshair <- function(
   dygraph,
-  direction = c("both", "horizontal", "vertical")
+  direction = c("both", "horizontal", "vertical"),
+  strokeStyle = "rgba(0, 0, 0, 0.3)"
 ) {
   dyPlugin(
     dygraph = dygraph,
     name = "Crosshair",
     path = system.file("plugins/crosshair.js", package = "dygraphs"),
-    options = list(direction = match.arg(direction))
+    options = list(direction = match.arg(direction), strokeStyle = strokeStyle)
   )
 }
 ```
@@ -86,11 +87,11 @@ composed with other plugins:
 dygraph(ldeaths) |>
   dyRangeSelector() |>
   dyUnzoom() |>
-  dyCrosshair(direction = "vertical")
+  dyCrosshair(direction = "vertical", strokeStyle = "red")
 ```
 
-If you hover over the graph you’ll see a vertical crosshair drawn at the
-current position of the mouse.
+If you hover over the graph you’ll see a red vertical crosshair drawn at
+the current position of the mouse.
 
 ## Distributing Plugins
 
