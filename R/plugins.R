@@ -26,8 +26,11 @@ dyUnzoom <- function(dygraph) {
 #' the "options" argument to dyPlugin.
 #'
 #' @param dygraph Dygraph to add plugin to
-#' @param direction Crosshair direction. Valid options are: "both", "horizontal",
-#' "vertical"
+#' @param direction Crosshair direction. Valid options are: "both",
+#'   "horizontal", "vertical"
+#' @param strokeStyle Color of the crosshair. Accepts any value which the HTML
+#'   canvas strokeStyle attribute understands, e.g. 'black' or 'rgb(0, 100,
+#'   255)'
 #'
 #' @return Dygraph with Crosshair plugin enabled
 #'
@@ -37,12 +40,16 @@ dyUnzoom <- function(dygraph) {
 #'   dyRangeSelector() %>%
 #'   dyCrosshair(direction = "vertical")
 #' @export
-dyCrosshair <- function(dygraph, direction = c("both", "horizontal", "vertical")) {
+dyCrosshair <- function(
+  dygraph,
+  direction = c("both", "horizontal", "vertical"),
+  strokeStyle = "grey"
+) {
   dyPlugin(
     dygraph = dygraph,
     name = "Crosshair",
     path = system.file("plugins/crosshair.js", package = "dygraphs"),
-    options = list(direction = match.arg(direction))
+    options = list(direction = match.arg(direction), strokeStyle = strokeStyle)
   )
 }
 
@@ -80,7 +87,14 @@ dyCrosshair <- function(dygraph, direction = c("both", "horizontal", "vertical")
 #' }
 #'
 #' @export
-dyRibbon <- function(dygraph, data = NULL, palette = NULL, parser = NULL, top = 1, bottom = 0) {
+dyRibbon <- function(
+  dygraph,
+  data = NULL,
+  palette = NULL,
+  parser = NULL,
+  top = 1,
+  bottom = 0
+) {
   dyPlugin(
     dygraph = dygraph,
     name = "Ribbon",

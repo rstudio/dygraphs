@@ -7,13 +7,21 @@ mouse when the user hovers over the graph. It has a "direction" option which
 is provided in the R wrapper function and then forwarded to the plugin using
 the "options" argument to dyPlugin.}
 \usage{
-dyCrosshair(dygraph, direction = c("both", "horizontal", "vertical"))
+dyCrosshair(
+  dygraph,
+  direction = c("both", "horizontal", "vertical"),
+  strokeStyle = "grey"
+)
 }
 \arguments{
 \item{dygraph}{Dygraph to add plugin to}
 
-\item{direction}{Crosshair direction. Valid options are: "both", "horizontal",
-"vertical"}
+\item{direction}{Crosshair direction. Valid options are: "both",
+"horizontal", "vertical"}
+
+\item{strokeStyle}{Color of the crosshair. Accepts any value which the HTML
+canvas strokeStyle attribute understands, e.g. 'black' or 'rgb(0, 100,
+255)'}
 }
 \value{
 Dygraph with Crosshair plugin enabled
