@@ -17,7 +17,7 @@ dyRangeSelector(
   backgroundLineWidth = 1,
   backgroundStrokeColor = "gray",
   foregroundLineWidth = 1,
-  foregroundStrokeColor = "gray",
+  foregroundStrokeColor = "black",
   keepMouseZoom = TRUE,
   retainDateWindow = FALSE
 )
@@ -41,11 +41,11 @@ the form "#AABBCC" or "rgb(255,100,200)" or "yellow". You can also specify
 
 \item{gradientColor}{The top color for the range selector mini plot fill
 color gradient. This can be of the form "#AABBCC" or "rgb(255,100,200)" or
-"rgba(255,100,200,42)" or "yellow". You can also specify NULL or "" to
-disable the gradient and fill with one single color.}
+"rgba(255,100,200,0.5)" or "yellow". You can also specify "" to disable
+the gradient and fill with one single color.}
 
 \item{veilColor}{The fillStyle for the veil of the range selector (e.g.
-"rgba(240, 240, 240, 0.6)"); if set, the `alpha` option is ignored.}
+"rgba(240, 240, 240, 0.6)"); if set, the \code{alpha} option is ignored.}
 
 \item{lineWidth}{The width of the range selector mini plot line.}
 

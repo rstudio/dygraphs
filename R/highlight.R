@@ -11,7 +11,9 @@
 #'   series. 1=fully visible background (disable fading), 0=hidden background
 #'   (show highlighted series only).
 #' @param highlightSeriesBackgroundColor The colour to fade the background to
-#'   (show highlighted series only).
+#'   while highlighting series. Useful for charts with a dark background, where
+#'   fading to the default white would look out of place. Used together with
+#'   \code{highlightSeriesBackgroundAlpha}.
 #' @param highlightSeriesOpts When set, the options from this list are applied
 #'   to the series closest to the mouse pointer for interactive highlighting.
 #'   Example: list(strokeWidth = 3). See the documentation on

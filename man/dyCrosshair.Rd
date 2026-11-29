@@ -10,7 +10,7 @@ the "options" argument to dyPlugin.}
 dyCrosshair(
   dygraph,
   direction = c("both", "horizontal", "vertical"),
-  strokeStyle = "grey"
+  strokeStyle = "rgba(0, 0, 0, 0.3)"
 )
 }
 \arguments{

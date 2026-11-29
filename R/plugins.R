@@ -43,7 +43,7 @@ dyUnzoom <- function(dygraph) {
 dyCrosshair <- function(
   dygraph,
   direction = c("both", "horizontal", "vertical"),
-  strokeStyle = "grey"
+  strokeStyle = "rgba(0, 0, 0, 0.3)"
 ) {
   dyPlugin(
     dygraph = dygraph,
