@@ -46,6 +46,14 @@ dygraph(nhtemp, main = "New Haven Temperatures") |>
   dyLegend(show = "follow")
 ```
 
+The position of the "follow" legend relative to the mouse can be adjusted with `legendFollowOffsetX` and `legendFollowOffsetY` (in pixels). For example, to show the legend just below and to the right of the point:
+
+```{r}
+dygraph(nhtemp, main = "New Haven Temperatures") |>
+  dySeries("V1", label = "Temperature (F)") |>
+  dyLegend(show = "follow", legendFollowOffsetX = 10, legendFollowOffsetY = 10)
+```
+
 When you have several data series sometime the legend mouse-over wraps to a second line. To avoid this you can set the legend width to something wider than the default of 250 pixels. For example:
 
 ```{r}

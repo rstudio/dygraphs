@@ -102,6 +102,13 @@ dygraph(nhtemp, main = "New Haven Temperatures", ylab = "Temp (F)")
 dygraph(nhtemp, main = "New Haven Temperatures", ylab = "Temp (F)")
 ```
 
+If you'd like readers to be able to change a chart's size themselves, set the `resizable` option. This adds a handle to the bottom-right corner of the chart which can be dragged to resize it (`"horizontal"` or `"vertical"` restricts resizing to one direction):
+
+```{r, fig.width=6, fig.height=2.5}
+dygraph(nhtemp, main = "New Haven Temperatures", ylab = "Temp (F)") |>
+  dyOptions(resizable = "both")
+```
+
 ## Shiny
 
 The `{dygraphs}` package provides the `dygraphOutput()` and `renderDygraph()` functions to enable use of `dygraph()` within [Shiny](http://shiny.rstudio.com) applications. These functions work exactly like the `shiny::plotOutput()` and `shiny::renderPlot()` functions. For example, here's a simple Shiny application that uses these functions:
