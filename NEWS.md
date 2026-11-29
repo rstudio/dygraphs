@@ -9,6 +9,10 @@
   `axisLabelColor` options, which dygraphs 2.x dropped, are now applied via
   CSS.
 
+* `dyLegend()` gains a `formatter` argument for supplying a custom JavaScript
+  legend formatter (dygraphs' `legendFormatter` option), giving full control
+  over the legend's content.
+
 # dygraphs 1.1.1.7
 
 * Added the ability for multiple series have different point shapes 
