@@ -91,6 +91,35 @@ dygraph(weather) |>
   dySeries("rainfall", axis = "y2")
 ```
 
+## Hiding Axes
+
+Any axis can be hidden with `dyAxis(drawAxis = FALSE)`, which removes its line, ticks and labels and gives the space to the chart. For example, to plot two series on separate scales without showing the second scale:
+
+```{r}
+dygraph(weather) |>
+  dyAxis("y", label = "Temperature (C)") |>
+  dyAxis("y2", independentTicks = TRUE, drawAxis = FALSE) |>
+  dySeries("rainfall", axis = "y2")
+```
+
+The `drawXAxis` and `drawYAxis` arguments to `dyOptions()` are shortcuts for hiding the x and (primary) y axes.
+
+## Integer Ticks
+
+By default dygraphs chooses "nice" tick values, which can include fractions even when the data can only take whole numbers. For count data, use the built-in `Dygraph.integerTicks` ticker to only place ticks at whole numbers:
+
+```{r}
+goals <- ts(
+  c(0, 1, 2, 1, 0, 1, 2, 2, 1, 0, 2, 1),
+  start = c(2020, 1),
+  frequency = 12
+)
+
+dygraph(goals, main = "Goals per Match") |>
+  dyAxis("y", ticker = "Dygraph.integerTicks")
+```
+
+Without the custom ticker, this chart would have ticks at 0, 0.2, 0.4 and so on up to 2.
 
 ## Log Scales
 

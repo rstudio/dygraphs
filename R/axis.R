@@ -24,7 +24,9 @@
 #'   generate tick marks on an axis. The tick marks are an array of (value,
 #'   label) pairs. The built-in functions go to great lengths to choose good
 #'   tick marks so, if you set this option, you'll most likely want to call one
-#'   of them and modify the result. See dygraph-tickers.js and the
+#'   of them and modify the result. The built-in tickers can also be used
+#'   directly, e.g. \code{ticker = "Dygraph.integerTicks"} to only place ticks
+#'   at whole numbers. See dygraph-tickers.js and the
 #'   \href{https://dygraphs.com/options.html}{dygraphs documentation} for
 #'   additional details).
 #' @param rangePad Add the specified amount of extra space (in pixels) around
@@ -59,6 +61,9 @@
 #' @param pixelsPerLabel Number of pixels to require between each x- and
 #'   y-label. Larger values will yield a sparser axis with fewer ticks. Defaults
 #'   to 50 (x-axis) or 30 (y-axes).
+#' @param drawAxis Whether to draw this axis. Setting this to \code{FALSE} also
+#'   prevents the axis' ticks and labels from being drawn and reclaims the
+#'   space for the chart. Defaults to \code{TRUE}.
 #' @param drawGrid Whether to display grid lines in the chart.
 #' @param gridLineColor The color of the grid lines.
 #' @param gridLineWidth Thickness (in pixels) of the grid lines drawn under the
@@ -107,7 +112,8 @@ dyAxis <- function(
   drawGrid = NULL,
   gridLineColor = NULL,
   gridLineWidth = NULL,
-  independentTicks = NULL
+  independentTicks = NULL,
+  drawAxis = NULL
 ) {
   if (!name %in% c("x", "y", "y2")) {
     stop("Axis name must be 'x', 'y', or 'y2'")
@@ -158,6 +164,7 @@ dyAxis <- function(
 
   axis$options$axisLabelFormatter <- JS(axisLabelFormatter)
   axis$options$valueFormatter <- JS(valueFormatter)
+  axis$options$drawAxis <- drawAxis
   axis$options$drawGrid <- drawGrid
   axis$options$gridLineColor <- gridLineColor
   axis$options$gridLineWidth <- gridLineWidth

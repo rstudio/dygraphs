@@ -146,7 +146,8 @@ grid/lines.}
 
 \item{drawYAxis}{Whether to draw the y-axis. Setting this to false also
 prevents y-axis ticks from being drawn and reclaims the space for the chart
-grid/lines.}
+grid/lines. This applies to the primary y-axis only; to hide the secondary
+y-axis use \code{dyAxis("y2", drawAxis = FALSE)}.}
 
 \item{includeZero}{Usually, dygraphs will use the range of the data plus some
 padding to set the range of the y-axis. If this option is set, the y-axis

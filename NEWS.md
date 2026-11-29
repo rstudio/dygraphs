@@ -42,6 +42,14 @@
   dygraphs 2.2.2 versions. This fixes the crosshair being drawn outside the
   plot area in some edge cases.
 
+* `dyAxis()` gains a `drawAxis` argument to hide any individual axis, including
+  the secondary y axis. Relatedly, `dyOptions()` now only sets `drawXAxis` and
+  `drawYAxis` when they're supplied, so a later `dyOptions()` call no longer
+  re-shows an axis hidden with `dyAxis()`.
+
+* The `ticker` argument of `dyAxis()` can now use dygraphs' built-in
+  `"Dygraph.integerTicks"` ticker to only place ticks at whole numbers.
+
 # dygraphs 1.1.1.7
 
 * Added the ability for multiple series have different point shapes 

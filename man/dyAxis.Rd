@@ -26,7 +26,8 @@ dyAxis(
   drawGrid = NULL,
   gridLineColor = NULL,
   gridLineWidth = NULL,
-  independentTicks = NULL
+  independentTicks = NULL,
+  drawAxis = NULL
 )
 }
 \arguments{
@@ -55,7 +56,9 @@ this cannot be overridden for a single axis with \code{logscale = FALSE}.}
 generate tick marks on an axis. The tick marks are an array of (value,
 label) pairs. The built-in functions go to great lengths to choose good
 tick marks so, if you set this option, you'll most likely want to call one
-of them and modify the result. See dygraph-tickers.js and the
+of them and modify the result. The built-in tickers can also be used
+directly, e.g. \code{ticker = "Dygraph.integerTicks"} to only place ticks
+at whole numbers. See dygraph-tickers.js and the
 \href{https://dygraphs.com/options.html}{dygraphs documentation} for
 additional details).}
 
@@ -118,6 +121,10 @@ ones of y. (only 1 grid) 2.) y=false, y2=true: y2 is the primary axis and
 the y ticks are aligned to the the ones of y2. (only 1 grid) 3.) y=true,
 y2=true: Both axis are independent and have their own ticks. (2 grids) 4.)
 y=false, y2=false: Invalid configuration causes an error.}
+
+\item{drawAxis}{Whether to draw this axis. Setting this to \code{FALSE} also
+prevents the axis' ticks and labels from being drawn and reclaims the
+space for the chart. Defaults to \code{TRUE}.}
 }
 \value{
 Axis options

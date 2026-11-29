@@ -69,7 +69,8 @@
 #'   grid/lines.
 #' @param drawYAxis Whether to draw the y-axis. Setting this to false also
 #'   prevents y-axis ticks from being drawn and reclaims the space for the chart
-#'   grid/lines.
+#'   grid/lines. This applies to the primary y-axis only; to hide the secondary
+#'   y-axis use \code{dyAxis("y2", drawAxis = FALSE)}.
 #' @param includeZero Usually, dygraphs will use the range of the data plus some
 #'   padding to set the range of the y-axis. If this option is set, the y-axis
 #'   will always include zero, typically as the lowest value. This can be used
@@ -261,8 +262,14 @@ dyOptions <- function(
   }
   options$colorValue <- colorValue
   options$colorSaturation <- colorSaturation
-  options$axes$x$drawAxis <- drawXAxis
-  options$axes$y$drawAxis <- drawYAxis
+  # only set when supplied, so that dyOptions() doesn't override a previous
+  # dyAxis(drawAxis = ) (dygraphs draws both axes by default)
+  if (!missing(drawXAxis)) {
+    options$axes$x$drawAxis <- drawXAxis
+  }
+  if (!missing(drawYAxis)) {
+    options$axes$y$drawAxis <- drawYAxis
+  }
   options$includeZero <- includeZero
   options$drawAxesAtZero <- drawAxesAtZero
   options$logscale <- logscale
