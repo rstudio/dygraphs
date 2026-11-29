@@ -21,3 +21,10 @@ test_that("legend formatter", {
   d <- dygraph(ldeaths) %>% dyLegend(show = "never", formatter = fmt)
   expect_null(d$x$attrs$legendFormatter)
 })
+
+test_that("legend follow offsets", {
+  d <- dygraph(ldeaths) %>%
+    dyLegend(show = "follow", legendFollowOffsetX = 10, legendFollowOffsetY = 20)
+  expect_identical(d$x$attrs$legendFollowOffsetX, 10)
+  expect_identical(d$x$attrs$legendFollowOffsetY, 20)
+})

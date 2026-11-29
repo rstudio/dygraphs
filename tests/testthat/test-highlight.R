@@ -12,3 +12,8 @@ test_that("highlight creation", {
   expect_identical(d$x$attrs$highlightCircleSize, 5)
   expect_identical(d$x$attrs$highlightSeriesBackgroundAlpha, 0.2)
 })
+
+test_that("highlight background colour", {
+  d <- dygraph(ldeaths) %>% dyHighlight(highlightSeriesBackgroundColor = "black")
+  expect_identical(d$x$attrs$highlightSeriesBackgroundColor, "black")
+})
