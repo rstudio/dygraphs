@@ -123,6 +123,6 @@ function filledlineplotter(e) {
     
     ctx.fill();
     
-  //now execute the basic line plotter... per precedence noted in dygraph-combined-dev.js
+  //now execute the basic line plotter... per precedence noted in the dygraphs library
   DygraphCanvasRenderer._linePlotter(e);
 }

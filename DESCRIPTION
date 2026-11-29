@@ -41,6 +41,6 @@ Suggests:
 Enhances: 
     rmarkdown (>= 0.3.3),
     shiny (>= 0.10.2.1)
-Config/Needs/website:pkgdown, tidyverse/tidytemplate
-Config/roxygen2/version: 8.1.0
+Config/Needs/website: pkgdown, tidyverse/tidytemplate
+Config/roxygen2/version: 8.1.1
 Encoding: UTF-8

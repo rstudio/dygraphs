@@ -2,6 +2,13 @@
 
 * Fix bug which incorrectly formatted dates in non-glibc systems (e.g. OpenBSD)
 
+* Updated the bundled dygraphs JavaScript library from 1.1.1 to 2.2.2. A
+  compatibility shim restores the 1.x globals (e.g. `Dygraph.Interaction`,
+  `Dygraph.createIterator`, `Dygraph.TICK_PLACEMENT`) used by the package's
+  plotters and plugins. The `labelsDivWidth` (`dyLegend(width)`) and
+  `axisLabelColor` options, which dygraphs 2.x dropped, are now applied via
+  CSS.
+
 # dygraphs 1.1.1.7
 
 * Added the ability for multiple series have different point shapes 

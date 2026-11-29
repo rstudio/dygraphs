@@ -100,6 +100,9 @@ HTMLWidgets.widget({
         // transpose array
         attrs.file = HTMLWidgets.transposeArray2D(attrs.file);
         
+        // options removed in dygraphs 2.x are now applied via CSS
+        this.applyStyleOptions(attrs);
+
         // add drawCallback for group
         if (x.group != null)
           this.addGroupDrawCallback(x);  
@@ -255,6 +258,48 @@ HTMLWidgets.widget({
           
       },
       
+      // dygraphs 2.x dropped the labelsDivWidth and axisLabelColor options in
+      // favour of CSS (see dygraph.css), so translate them into a stylesheet
+      // scoped to this widget
+      styleElement: null,
+
+      applyStyleOptions: function(attrs) {
+        var id = (window.CSS && CSS.escape) ? CSS.escape(el.id) : el.id;
+        var scope = '#' + id + ' ';
+        var rules = [];
+
+        if (attrs.labelsDivWidth != null)
+          rules.push(scope + '.dygraph-legend { width: ' + attrs.labelsDivWidth + 'px; }');
+        delete attrs.labelsDivWidth;
+
+        if (attrs.axisLabelColor != null)
+          rules.push(scope + '.dygraph-axis-label { color: ' + attrs.axisLabelColor + '; }');
+        delete attrs.axisLabelColor;
+
+        if (attrs.axes) {
+          ['x', 'y', 'y2'].forEach(function(axis) {
+            var opts = attrs.axes[axis];
+            if (opts && opts.axisLabelColor != null) {
+              rules.push(scope + '.dygraph-axis-label.dygraph-axis-label-' + axis +
+                         ' { color: ' + opts.axisLabelColor + '; }');
+              delete opts.axisLabelColor;
+            }
+          });
+        }
+
+        if (this.styleElement && this.styleElement.parentNode)
+          this.styleElement.parentNode.removeChild(this.styleElement);
+        this.styleElement = null;
+
+        if (rules.length > 0 && el.id) {
+          var style = document.createElement('style');
+          style.type = 'text/css';
+          style.appendChild(document.createTextNode(rules.join('\n')));
+          document.getElementsByTagName('head')[0].appendChild(style);
+          this.styleElement = style;
+        }
+      },
+
       customDateTickerFixedTZ : function(tz){
         return function(t,e,a,i,r) {   
           var a=Dygraph.pickDateTickGranularity(t,e,a,i);

@@ -81,11 +81,11 @@ features more than one series, dyBarChart will call dyMultiColumn instead.}
 
    \item{dyStemSeries()}{Draws a single set of stems for just the provided series.}
 
-   \item{dyShadow()}{An extraction of the _fillplotter from dygraph-combined-dev.js,
+   \item{dyShadow()}{An extraction of the _fillplotter from the dygraphs library,
    drawing the filled area without the line.}
 
    \item{dyFilledLIne()}{An extraction of the _fillplotter and _lineplotter combo
-   from dygraph-combined-dev.js. dyFilledLine allows users to fill only a single series.}
+   from the dygraphs library. dyFilledLine allows users to fill only a single series.}
 
    \item{dyMultiColumnGroup()}{The multicolumn plotter, but on a subset of the series, leaving
    the others for other plotters.}
