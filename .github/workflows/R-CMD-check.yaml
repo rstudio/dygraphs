@@ -57,8 +57,8 @@ jobs:
       fail-fast: false
       matrix:
         release:
+        - '8'
         - '7.9'
-        - '7.8'
     steps:
       - uses: actions/checkout@v7
       - uses: r-hub/actions/setup-r-openbsd@v1
