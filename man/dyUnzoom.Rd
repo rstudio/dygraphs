@@ -2,9 +2,7 @@
 % Please edit documentation in R/plugins.R
 \name{dyUnzoom}
 \alias{dyUnzoom}
-\title{The dyUnzoom plugin adds an "Unzoom" button to the graph when it's displaying
-in a zoomed state (this is a bit more discoverable than the default double-
-click gesture for unzooming).}
+\title{dygraph unzoom button}
 \usage{
 dyUnzoom(dygraph)
 }
@@ -16,8 +14,8 @@ Dygraph with Unzoom plugin enabled
 }
 \description{
 The dyUnzoom plugin adds an "Unzoom" button to the graph when it's displaying
-in a zoomed state (this is a bit more discoverable than the default double-
-click gesture for unzooming).
+in a zoomed state (this is a bit more discoverable than the default
+double-click gesture for unzooming).
 }
 \examples{
 library(dygraphs)

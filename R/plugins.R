@@ -1,6 +1,8 @@
+#' dygraph unzoom button
+#'
 #' The dyUnzoom plugin adds an "Unzoom" button to the graph when it's displaying
-#' in a zoomed state (this is a bit more discoverable than the default double-
-#' click gesture for unzooming).
+#' in a zoomed state (this is a bit more discoverable than the default
+#' double-click gesture for unzooming).
 #'
 #' @param dygraph Dygraph to add plugin to
 #'
