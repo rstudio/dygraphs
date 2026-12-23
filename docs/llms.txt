@@ -124,9 +124,7 @@ Add zooming, highlighting, crosshairs and other interactive features.
 - [`dyRoller()`](https://rstudio.github.io/dygraphs/reference/dyRoller.md)
   : dygraph rolling average period text box
 - [`dyUnzoom()`](https://rstudio.github.io/dygraphs/reference/dyUnzoom.md)
-  : The dyUnzoom plugin adds an "Unzoom" button to the graph when it's
-  displaying in a zoomed state (this is a bit more discoverable than the
-  default double- click gesture for unzooming).
+  : dygraph unzoom button
 
 ## Annotations and Overlays
 
