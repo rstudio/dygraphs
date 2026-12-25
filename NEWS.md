@@ -1,5 +1,9 @@
 # dygraphs (development version)
 
+* Fix `dyGroup()` options: a single `color` or `pointShape` now applies to all
+  series of the group, each series gets the whole `strokePattern` and its own
+  `pointShape`, and point shapes set earlier with `dySeries()` are kept
+
 * Fix bug which incorrectly formatted dates in non-glibc systems (e.g. OpenBSD)
 
 # dygraphs 1.1.1.7
