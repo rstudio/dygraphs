@@ -159,11 +159,15 @@ dyGroup <- function(dygraph,
   # Resolve stemPlot into a custom plotter if necessary
   plotter <- resolveStemPlot(stemPlot, plotter)
 
-  if (!is.null(pointShape)) {
-    dygraph$x$pointShape <- list()
-  }
-
   l <- length(name)
+
+  if (!is.null(pointShape)) {
+    pointShape <- rep(pointShape, length.out = l)
+    # keep the shapes already set for single series
+    if (!is.list(dygraph$x$pointShape)) {
+      dygraph$x$pointShape <- list()
+    }
+  }
 
   # copy attrs for modification
   attrs <- dygraph$x$attrs
@@ -205,7 +209,8 @@ dyGroup <- function(dygraph,
       }
 
       if (!is.null(strokePattern)) {
-        series$options$strokePattern <- rep(resolveStrokePattern(strokePattern), length.out = l)[i]
+        # a pattern is itself a vector, so each series gets all of it
+        series$options$strokePattern <- resolveStrokePattern(strokePattern)
       }
 
       if (!is.null(strokeBorderWidth)) {
@@ -234,7 +239,7 @@ dyGroup <- function(dygraph,
       currColors <- colors[names(colors) %in% name[i]]
 
       if (!is.null(color)) {
-        currColors[[series$name]] <- color[i]
+        currColors[[series$name]] <- rep(color, length.out = l)[i]
       }
 
       colors <- colors[!names(colors) %in% name[i]]
@@ -283,7 +288,7 @@ dyGroup <- function(dygraph,
       }
 
       if (pointShape[i] != "dot") {
-        dygraph$x$pointShape[[series$label]] <- rep(pointShape, length.out = l)
+        dygraph$x$pointShape[[series$label]] <- pointShape[i]
       }
     }
 
