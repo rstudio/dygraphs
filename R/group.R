@@ -248,10 +248,8 @@ dyGroup <- function(dygraph,
       names(attrs$colors) <- NULL
     }
 
-    # default the label if we need to
-    if (is.null(series$label)) {
-      series$label <- series$name
-    }
+    # labels are matched by position, series without one keep their name
+    series$label <- if (i <= length(label)) label[[i]] else series$name
 
     # add label
     attrs$labels <- c(attrs$labels, series$label)
