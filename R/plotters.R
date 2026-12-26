@@ -353,14 +353,23 @@ computeYaxisRange <- function(dygraph, name) {
     valueRange <- c(0, 0)
   }
 
+  # the plotters interpolate over the x values
+  x <- attr(dygraph$x, "time")
+  x <- if (is.null(x)) data[[1]] else as.POSIXct(x)
+
   # get the group data fields
   data <- data[cols]
 
   for (i in 1:length(data)) {
     # get the data points
     points <- data[i][[1]]
-    # fill NAs... we're not saving this data back into the graph, so this is OK
-    is.na(points) <- 0
+    # fill NAs like the plotters: interpolate, and extend at both ends...
+    # we're not saving this data back into the graph, so this is OK
+    if (any(is.na(points))) {
+      points <- zoo::na.approx(points, x, rule = 2, na.rm = FALSE)
+      # nothing was interpolated if there is only one value or none
+      points[is.na(points)] <- sum(points, na.rm = TRUE)
+    }
 
     # add to cumulativeList
     if (!exists("cumulativeYval")) {
@@ -381,13 +390,8 @@ computeYaxisRange <- function(dygraph, name) {
 
     points <- data_[i][[1]]
 
-    # fill NAs
-    is.na(points) <- 0
-
     # getExtremes
-    extremes_ <- range(points)
-    extremes[1] <- min(extremes[1], extremes_[1])
-    extremes[2] <- max(extremes[2], extremes_[2])
+    extremes <- range(extremes, points, na.rm = TRUE)
   }
 
   valueRange[1] <- min(extremes[1], valueRange[1])
