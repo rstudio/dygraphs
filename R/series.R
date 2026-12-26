@@ -87,13 +87,14 @@ dySeries <- function(dygraph,
 
   # when setting up the first color, we start handling colors here
   if (!is.null(color) && is.null(dygraph$x$attrs$colors)) {
-    colors <- dygraphColors(dygraph, length(labels) - 1)
+    colors <- dygraphColors(dygraph, length(dygraph$x$attrs$labels) - 1)
     dygraph$x$attrs$colors <- colors
   }
 
   # prepare the colors list for processing
   if (!is.null(dygraph$x$attrs$colors)) {
-    colors <- dygraph$x$attrs$colors
+    # one color per series, cycled as in the widget
+    colors <- rep(dygraph$x$attrs$colors, length.out = length(dygraph$x$attrs$labels) - 1)
     names(colors) <- dygraph$x$attrs$labels[-1]
   }
 
