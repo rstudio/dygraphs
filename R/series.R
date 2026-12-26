@@ -125,9 +125,12 @@ dySeries <- function(dygraph,
 
   # Data series named here are "consumed" from the automatically generated
   # list of series (they'll be added back in below)
+  # A series from dySeriesData() is not in this list yet
   cols <- which(dygraph$x$attrs$labels %in% name)
-  dygraph$x$data <- dygraph$x$data[-c(cols)]
-  dygraph$x$attrs$labels <- dygraph$x$attrs$labels[-c(cols)]
+  if (length(cols) > 0) {
+    dygraph$x$data <- dygraph$x$data[-c(cols)]
+    dygraph$x$attrs$labels <- dygraph$x$attrs$labels[-c(cols)]
+  }
 
   # Resolve stemPlot into a custom plotter if necessary
   plotter <- resolveStemPlot(stemPlot, plotter)
