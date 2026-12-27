@@ -674,9 +674,63 @@ HTMLWidgets.widget({
         });
       },
       
+      findClickedPoint: function(e, points) {
+        if (!points || points.length === 0)
+          return null;
+
+        if (!e || points.length === 1)
+          return points[0];
+
+        var canvasy = dygraph.eventToDomCoords(e)[1];
+        if (typeof canvasy !== "number" || !isFinite(canvasy))
+          return points[0];
+
+        var isStacked = dygraph.getOption("stackedGraph");
+        var closestPoint = null;
+        var minDist = Infinity;
+
+        for (var i = 0; i < points.length; i++) {
+          var point = points[i];
+          if (typeof point.canvasy !== "number" || !isFinite(point.canvasy))
+            continue;
+
+          if (isStacked &&
+              typeof point.yval_stacked === "number" &&
+              typeof point.yval === "number" &&
+              isFinite(point.yval_stacked) &&
+              isFinite(point.yval)) {
+            var axis = 0;
+            if (typeof dygraph.getPropertiesForSeries === "function") {
+              var props = dygraph.getPropertiesForSeries(point.name);
+              if (props && typeof props.axis === "number" && props.axis >= 1)
+                axis = props.axis - 1;
+            }
+            var baseY = dygraph.toDomYCoord(
+              point.yval_stacked - point.yval,
+              axis
+            );
+            if (typeof baseY === "number" && isFinite(baseY)) {
+              var topY = Math.min(point.canvasy, baseY);
+              var bottomY = Math.max(point.canvasy, baseY);
+              if (topY < bottomY && canvasy >= topY && canvasy <= bottomY)
+                return point;
+            }
+          }
+
+          var dist = Math.abs(point.canvasy - canvasy);
+          if (dist < minDist) {
+            minDist = dist;
+            closestPoint = point;
+          }
+        }
+
+        return closestPoint !== null ? closestPoint : points[0];
+      },
+      
       addClickShinyInput: function(id, isDate) {
         
-        var prevClickCallback = dygraph.getOption("clickCallback")
+        var prevClickCallback = dygraph.getOption("clickCallback");
+        var thiz = this;
         
         dygraph.updateOptions({
           clickCallback: function(e, x, points) {
@@ -685,16 +739,19 @@ HTMLWidgets.widget({
             if (prevClickCallback)
               prevClickCallback(e, x, points);
               
-			      // fire input change
-			      if (Shiny.onInputChange) { // may note be ready yet in case of static render
-              Shiny.onInputChange(el.id + "_click", {
-        				x: isDate ? new Date(x) : x,
-        				x_closest_point: isDate ? new Date(points[0].xval) : points[0].xval,
-        				y_closest_point: points[0].yval,
-        				series_name: points[0].name,
-        				'.nonce': Math.random() // Force reactivity if click hasn't changed
-  			      }); 
-			      }
+            // fire input change
+            if (Shiny.onInputChange) { // may note be ready yet in case of static render
+              var point = thiz.findClickedPoint(e, points);
+              if (point !== null) {
+                Shiny.onInputChange(el.id + "_click", {
+                  x: isDate ? new Date(x) : x,
+                  x_closest_point: isDate ? new Date(point.xval) : point.xval,
+                  y_closest_point: point.yval,
+                  series_name: point.name,
+                  '.nonce': Math.random() // Force reactivity if click hasn't changed
+                });
+              }
+            }
           }
         });
       },
